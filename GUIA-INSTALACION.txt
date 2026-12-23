@@ -1,0 +1,9 @@
+1. Extrae el ZIP completo.
+2. Abre INSTALADORES. Elige NexaVision o NexaVision-Lite y luego el sistema.
+3. Lee la guía incluida en esa carpeta:
+   Android: instala el APK extraído. Los identificadores de las ediciones son distintos, pero no se verificó instalación física.
+   Windows: ejecuta el EXE para tu arquitectura; necesita Python 3.9+.
+   Linux: DEB para Debian/Ubuntu; RPM experimental para Fedora/RHEL.
+   macOS: APP (o ZIP de APP), necesita Python 3.9+; no tiene firma/notarización.
+4. En DESARROLLO/NexaVision y DESARROLLO/NexaVision-Lite consulta PRUEBAS-DE-CAMARA.txt y 03_PRUEBAS/INFORME-0.7.0.md.
+Las pruebas no garantizan precisión ni velocidad en todos los dispositivos. Los vídeos de Wi-Fi CSI son referencias de investigación, sin función de detección a través de paredes incorporada.

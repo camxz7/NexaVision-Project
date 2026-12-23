@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+node_modules/
+target/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+# Secretos: nunca se publican
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.venv/
+# Paquetes generados
+DESARROLLO/*/INSTALADORES/
+entrega/

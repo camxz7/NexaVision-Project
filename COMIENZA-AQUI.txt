@@ -1,0 +1,13 @@
+NOTA: este texto describe la entrega 0.7.0 original. Para el código actual lee README.md.
+
+NEXAVISION 0.7.0 — DOS EDICIONES
+Extrae TODO el ZIP en una carpeta antes de abrir instaladores.
+INSTALADORES/
+  NexaVision/         (edición completa, rostro, postura, hasta dos manos)
+  NexaVision-Lite/    (una mano y gestos; menor carga, un modelo)
+Dentro de cada edición: Android, Linux, Windows y macOS.
+DESARROLLO/ contiene código fuente, pruebas, documentación y guías propias de cada edición.
+Nuevas funciones: barra inferior fija, pantallas independientes, control Detener fuera del visor, confirmación temporal de gestos.
+Android: los dos APK tienen identidad distinta; la coexistencia aún requiere prueba en dispositivo. Android 10+, firma v2 de prueba verificada. El DEX de la versión anterior se conserva. Captura de aplicación ~8 FPS de origen hasta recompilar Java. No se ha medido 20 FPS en un Honor.
+Instaladores nuevos: APK, DEB, RPM experimental, EXE x64/x86/ARM64, APP no firmada y ZIP de APP. MSI, DMG y AppImage pendientes.
+Lee GUIA-INSTALACION.txt. Ejecuta python VERIFICAR.py para integridad y regresiones (Python 3.9+, Node 20+, entorno Linux recomendado).
