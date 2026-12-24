@@ -33,3 +33,30 @@ test('worker prevents parallel acquisition and pending jobs',async()=>{const [c,
 test('worker errors propagated for fallback',async()=>{const [c,w]=fake();const job=c.run('hands',{},true,1);await Promise.resolve();w.onmessage({data:{request:1,error:'GPU unavailable'}});await assert.rejects(job,/GPU unavailable/);c.close()});
 test('worker close rejects active job and terminates',async()=>{const [c,w]=fake();const job=c.run('hands',{},true,1);await Promise.resolve();c.close();await assert.rejects(job,/cerrado/);assert.ok(w.terminated)});
 test('worker ignores obsolete response IDs',async()=>{const [c,w]=fake();const job=c.run('hands',{},true,1);await Promise.resolve();w.onmessage({data:{request:0,value:['stale']}});assert.ok(c.pending);w.onmessage({data:{request:1,value:['fresh']}});assert.deepEqual((await job).value,['fresh']);c.close()});
+test('resolution adapts using real E2E processing latency instead of WASM-only ms',()=>{
+ const p=new RealtimePlan('normal-fluid');const start=p.cap;
+ for(let i=1;i<=3;i++)p.complete('hands',i,i*200,15,{started:i*200-120,latencyMs:120});
+ assert.ok(p.cap<start,`expected cap < ${start}, got ${p.cap}`);
+});
+test('cold-start model load does not shrink resolution or pollute cost',()=>{
+ const p=new RealtimePlan('normal-fluid');const start=p.cap;
+ for(let i=1;i<=5;i++)p.complete('hands',i,i*500,5000,{started:i*500-5000,latencyMs:5000,cold:true});
+ assert.equal(p.cap,start);assert.equal(p.cost.hands,undefined);
+});
+test('LiveMetrics keeps WASM, processing and capture-to-result latencies separate',()=>{
+ const m=new LiveMetrics();
+ m.recordLatency({wasmMs:18,processingMs:42,captureToResultMs:75});
+ assert.equal(m.wasmMs,18);assert.equal(m.ms,18);assert.equal(m.processingMs,42);assert.equal(m.captureToResultMs,75);
+ m.reset();
+ assert.equal(m.wasmMs,null);assert.equal(m.processingMs,null);assert.equal(m.captureToResultMs,null);
+});
+test('scheduler skips disabled secondary models without starving hands',()=>{
+ const p=new RealtimePlan('normal-fluid');
+ const picked=[];
+ for(let i=1;i<=6;i++){
+  const k=p.choose(i*100,i,{skip:['body']});
+  picked.push(k);p.complete(k,i,i*100+10,10,{started:i*100});
+ }
+ assert.ok(picked.includes('hands')&&picked.includes('face'));
+ assert.ok(!picked.includes('body'));
+});

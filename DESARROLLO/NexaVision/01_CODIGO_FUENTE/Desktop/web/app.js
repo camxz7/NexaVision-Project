@@ -24,6 +24,9 @@ $('performance').value=mobile||matchMedia('(max-width:720px)').matches?EDITION.m
 const profile=()=>EDITION.lite?'lite-'+$('performance').value:($('performance').value==='fluid'?'normal-fluid':$('performance').value);
 const plan=new RealtimePlan(profile()),results=new Results(),metrics=new LiveMetrics();
 const recovery=new WorkerRecovery();let retryAt=0,retryGpu=true,analysisOff=false,offNotice='';
+const disabledModels=new Set();let warmHands=false;
+const keepScreen=on=>{try{mobile?.setKeepScreenOn?.(!!on)}catch{}};
+const secondaryStatus=()=>{if(!disabledModels.size)return '';const names={body:'postura',face:'rostro'};return [...disabledModels].map(k=>(names[k]||k)+' desactivada').join(', ')+' · manos activas'};
 const hidden={page:false,native:false},background=()=>hidden.page||hidden.native;
 let cameraKind='',cameraGen=0,paused=false,acquiring=null,resumeFile=false;
 const setText=(id,text)=>{const e=$(id);if(e.textContent!==text)e.textContent=text};
@@ -105,7 +108,8 @@ function trace(arr,links,color,thin=false){
  drawConnections(ctx,arr,links,visible,view.width,view.height,color,thin);
 }
 function render(r,update=true){
- setText('secondary','Motor: '+engineLabel+(delegate?' · '+delegate:'')+(r.secondary?.status?' · '+r.secondary.status:''));
+ const note=secondaryStatus()||r.secondary?.status||'';
+ setText('secondary','Motor: '+engineLabel+(delegate?' · '+delegate:'')+(note?' · '+note:''));
  const {body:b,face:f,hands}=filter(r);
  ctx.clearRect(0,0,view.width,view.height);
  if($('lines').checked){
@@ -144,7 +148,7 @@ function render(r,update=true){
 }
 function stop(msg='Captura detenida'){
  token++;epoch++;clearTimeout(loopTimer);
- cameraKind='';cameraGen++;paused=resumeFile=analysisOff=false;offNotice='';acquiring=null;retryAt=0;recovery.reset();
+ cameraKind='';cameraGen++;paused=resumeFile=analysisOff=false;offNotice='';acquiring=null;retryAt=0;recovery.reset();disabledModels.clear();warmHands=false;keepScreen(false);
  if(videoCallback!=null&&video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(videoCallback);
  videoCallback=null;engine?.close();engine=null;
  // The canvas belongs to the old job until its promise settles.
@@ -208,10 +212,15 @@ function publish(now){
  if(now-lastPublication<500)return;
  lastPublication=now;
  const m=metrics.snapshot(now);
- setText('perf-metrics',still?(metrics.ms==null?'Imagen fija':'Imagen fija · '+Math.round(metrics.ms)+' ms IA'):
-  'Vídeo '+m.video+' FPS · Manos '+(python?'—':m.hands)+' FPS'+(EDITION.lite?'':' · Postura '+(python?'—':m.body)+'/s · Rostro '+(python?'—':m.face)+'/s')+(metrics.ms==null?'':' · IA '+Math.round(metrics.ms)+' ms')+' · análisis ≤ '+(engine instanceof SlowEngine?engine.cap:plan.cap)+' px');
+ const times=[
+  metrics.wasmMs==null?'':'WASM '+Math.round(metrics.wasmMs)+' ms',
+  metrics.processingMs==null?'':'proc '+Math.round(metrics.processingMs)+' ms',
+  still||metrics.captureToResultMs==null?'':'captura→res '+Math.round(metrics.captureToResultMs)+' ms'
+ ].filter(Boolean).join(' · ');
+ setText('perf-metrics',still?(times?'Imagen fija · '+times:'Imagen fija'):
+  'Vídeo '+m.video+' FPS · Manos '+(python?'—':m.hands)+' FPS'+(EDITION.lite?'':' · Postura '+(python?'—':m.body)+'/s · Rostro '+(python?'—':m.face)+'/s')+(times?' · '+times:'')+' · análisis ≤ '+(engine instanceof SlowEngine?engine.cap:plan.cap)+' px');
 }
-async function analyze(id,g,key,stamp,revision){
+async function analyze(id,g,key,stamp,revision,capturedAt=stamp){
  processing=true;const jobEngine=engine,frameAt=frame,live=!still;
  try{
   const [dw,dh]=fitSize(g.sw,g.sh,crop,jobEngine instanceof SlowEngine?jobEngine.cap:plan.cap);
@@ -222,10 +231,23 @@ async function analyze(id,g,key,stamp,revision){
   }
   const r=await detect(key,live,stamp,jobEngine);
   if(id!==token||revision!==epoch)return;
-  const now=performance.now();plan.complete(key,frameAt,now,r.ms,{adapt:live&&!(jobEngine instanceof SlowEngine),started:stamp});
-  metrics.ms=r.ms;delegate=r.delegate;metrics.mark('analysis',now);
-  if(python){pythonResult=r.value;for(const k of ['hands','body','face'])results.put(k,r.value[k],stamp,now)}
-  else {if(jobEngine instanceof WorkerVision)recovery.success();results.put(key,r.value,stamp,now);metrics.mark(key,now)}
+  const now=performance.now();
+  if(r.degraded&&r.disabledKey&&r.disabledKey!=='hands'){
+   disabledModels.add(r.disabledKey);delete results.items[r.disabledKey];plan.abort();
+   if(r.delegate)delegate=r.delegate;
+   console.warn('[NexaVision modelo] '+r.disabledKey+' desactivado: '+(r.modelError||'error'));
+   if(!drag){last=results.assemble(now,{still,handsOnly:priority()});render(last,false);lastOverlay=now}
+   return;
+  }
+  const processingMs=Math.max(0,now-stamp);
+  const captureMs=Math.max(0,now-Math.min(stamp,capturedAt||stamp));
+  const isCold=!!r.cold;
+  plan.complete(key,frameAt,now,r.ms,{adapt:live&&!(jobEngine instanceof SlowEngine)&&!isCold,started:stamp,latencyMs:processingMs,cold:isCold});
+  if(key==='hands')warmHands=true;
+  metrics.recordLatency({wasmMs:r.ms,processingMs,captureToResultMs:captureMs});
+  delegate=r.delegate;metrics.mark('analysis',now);
+  if(python){pythonResult=r.value;for(const k of ['hands','body','face'])results.put(k,r.value[k],capturedAt,now)}
+  else {if(jobEngine instanceof WorkerVision)recovery.success();results.put(key,r.value,capturedAt,now);metrics.mark(key,now)}
   if(!drag){
    last=results.assemble(now,{still,handsOnly:priority()});if(python)last.secondary=pythonResult?.secondary;
    // Confirmation of hand gestures advances only on new hand observations.
@@ -234,7 +256,15 @@ async function analyze(id,g,key,stamp,revision){
  }catch(e){
   if(id!==token)return;
   plan.abort();
-  if(jobEngine instanceof WorkerVision){if(jobEngine===engine)workerFailed(e)}
+  if(jobEngine instanceof WorkerVision){
+   if(jobEngine===engine){
+    if(key!=='hands'&&warmHands&&!EDITION.lite){
+     disabledModels.add(key);delete results.items[key];
+     console.warn('[NexaVision modelo] '+key+' aislado tras fallo del Worker: '+(e?.message||e));
+    }
+    workerFailed(e);
+   }
+  }
   else if(jobEngine instanceof SlowEngine){if(jobEngine===engine)stopSlow(e)}
   else fail(e);
  }finally{
@@ -258,8 +288,8 @@ function loop(id){
   if(g){
    displayFrame(g);$('empty').hidden=true;$('crop-toggle').disabled=false;
    if(!drag&&!processing&&frame>0&&(python||engine&&(!engine.ready||engine.ready(now)))){
-    const key=plan.choose(now,frame,{handsOnly:python||priority(),still});
-    if(key)void analyze(id,g,key,now,epoch);
+    const key=plan.choose(now,frame,{handsOnly:python||priority(),still,skip:[...disabledModels]});
+    if(key)void analyze(id,g,key,now,epoch,still?now:(lastArrival||now));
    }
    if(!drag&&last&&now-lastOverlay>180&&!still){
     last=results.assemble(now,{handsOnly:priority()});render(last,false);lastOverlay=now;
@@ -306,10 +336,11 @@ function acquireCamera(){
 async function activateCamera(id){
  try{
   if(!await acquireCamera()||id!==token)return;
-  makeEngine();refresh();lastArrival=performance.now();watchVideo(id);status('Preparando detección local…');startLoop(id);
+  keepScreen(true);makeEngine();refresh();lastArrival=performance.now();watchVideo(id);status('Preparando detección local…');startLoop(id);
  }catch(e){if(id===token)fail(e)}
 }
 function suspend(){
+ keepScreen(false);
  if(cameraKind==='camera'){
   paused=true;clearTimeout(loopTimer);
   const stream=video.srcObject;
@@ -330,17 +361,17 @@ function resume(){
 }
 function setHidden(which,value){hidden[which]=value;background()?suspend():resume()}
 document.addEventListener?.('visibilitychange',()=>setHidden('page',document.visibilityState==='hidden'));
-window.onNativePause=()=>setHidden('native',true);
+window.onNativePause=seq=>{setHidden('native',true);if(seq!=null)mobile?.confirmPause?.(seq)};
 window.onNativeResume=()=>setHidden('native',false);
 async function start(kind,file){
  stop('Preparando la fuente…');const id=token;$('stop').disabled=false;
  $('stop-global').hidden=activePanel==='inicio';$('mode').classList.add('active');setText('mode','CAPTURA');
  try{
-  if(kind==='share'&&mobile){mobile.share();status('Elige una sola aplicación y vuelve en pantalla dividida.')}
+  if(kind==='share'&&mobile){mobile.share();keepScreen(true);status('Elige una sola aplicación y vuelve en pantalla dividida.')}
   else if(file){
    url=URL.createObjectURL(file);
    if(file.type.startsWith('image/')){still=true;source=new Image();source.src=url;await source.decode();if(id===token)countFrame(performance.now())}
-   else {video.src=url;source=video;video.hidden=false;await playWithTimeout()}
+   else {video.src=url;source=video;video.hidden=false;await playWithTimeout();if(id===token)keepScreen(true)}
   }else{
    if(kind==='share'&&!navigator.mediaDevices?.getDisplayMedia)throw Error('El navegador no permite compartir ventanas. Prueba Mi cámara.');
    if(!navigator.mediaDevices?.getUserMedia)throw Error('Abre la URL local de NexaVision con un navegador compatible.');
@@ -348,7 +379,7 @@ async function start(kind,file){
    const stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
    if(id!==token){stream.getTracks().forEach(t=>t.stop());return}
    stream.getVideoTracks()[0].onended=()=>{if(id===token)stop()};
-   video.srcObject=stream;source=video;video.hidden=false;await playWithTimeout();
+   video.srcObject=stream;source=video;video.hidden=false;await playWithTimeout();if(id===token)keepScreen(true);
   }
   if(id!==token)return;
   makeEngine();if(source===video)watchVideo(id);if(id===token){status('Preparando detección local…');loop(id)}
@@ -381,7 +412,7 @@ function refresh(){
  $('detalle').hidden=true;
  // Keep real video FPS history separate from revised detector settings.
  for(const k of ['hands','analysis','body','face'])metrics.events[k]=[];
- metrics.ms=null;
+ metrics.wasmMs=metrics.processingMs=metrics.captureToResultMs=null;
 }
 view.onpointerup=e=>{
  if(!drag)return;

@@ -12,18 +12,24 @@ import java.lang.ref.WeakReference;
 
 public class Main extends Activity {
     private static final String HOST="appassets.androidplatform.net";
+    // Bounded wait so JS can stop camera tracks before WebView suspends, without ANR risk.
+    private static final long PAUSE_TIMEOUT_MS=200L;
     static WeakReference<Main> active=new WeakReference<>(null);
+    private final Handler ui=new Handler(Looper.getMainLooper());
     private WebView web;
     private PermissionRequest pending;
     private boolean sharing;
+    private boolean pausing;
+    private int pauseSeq;
+    private Runnable pendingWebPause;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         active=new WeakReference<>(this);
         web=new WebView(this);
         setContentView(web);
-        // Long camera sessions: keep the screen on while this view is visible.
-        web.setKeepScreenOn(true);
+        // Enabled from JS only while a live capture session is active.
+        web.setKeepScreenOn(false);
         web.setOnApplyWindowInsetsListener((v,insets)->{
             if(Build.VERSION.SDK_INT>=30){
                 android.graphics.Insets bars=insets.getInsets(android.view.WindowInsets.Type.systemBars() | android.view.WindowInsets.Type.displayCutout());
@@ -84,6 +90,21 @@ public class Main extends Activity {
         @JavascriptInterface public void stopShare(){
             runOnUiThread(()->{sharing=false;stopService(new Intent(Main.this,Projection.class));});
         }
+        @JavascriptInterface public void setKeepScreenOn(final boolean on){
+            runOnUiThread(()->{if(web!=null&&!isDestroyed())web.setKeepScreenOn(on);});
+        }
+        @JavascriptInterface public void confirmPause(final int seq){
+            runOnUiThread(()->finishWebPause(seq));
+        }
+    }
+    private void cancelPendingWebPause(){
+        if(pendingWebPause!=null){ui.removeCallbacks(pendingWebPause);pendingWebPause=null;}
+    }
+    private void finishWebPause(int seq){
+        if(!pausing||seq!=pauseSeq||isDestroyed()||web==null)return;
+        cancelPendingWebPause();
+        pausing=false;
+        web.onPause();
     }
     @Override public void onRequestPermissionsResult(int code,String[] names,int[] results){
         super.onRequestPermissionsResult(code,names,results);
@@ -108,21 +129,34 @@ public class Main extends Activity {
     void endProjection(){
         if(sharing&&!isDestroyed()){sharing=false;web.evaluateJavascript("window.onProjectionEnd()",null);}
     }
-    // Release the camera in background. Skipped while a system permission or
-    // screen capture dialog is open, and while sharing another app.
+    // Release the camera in background before suspending WebView, using a short
+    // bounded timeout so Activity.onPause() returns immediately without ANR risk.
+    // Skipped while a system permission or screen capture dialog is open, and
+    // while sharing another app.
     @Override protected void onPause(){
         if(!sharing&&pending==null){
-            web.evaluateJavascript("window.onNativePause&&window.onNativePause()",null);
-            web.onPause();
+            final int seq=++pauseSeq;
+            pausing=true;
+            cancelPendingWebPause();
+            pendingWebPause=()->finishWebPause(seq);
+            ui.postDelayed(pendingWebPause,PAUSE_TIMEOUT_MS);
+            web.setKeepScreenOn(false);
+            web.evaluateJavascript("window.onNativePause&&window.onNativePause("+seq+")",null);
         }
         super.onPause();
     }
     @Override protected void onResume(){
+        cancelPendingWebPause();
+        pausing=false;
+        pauseSeq++;
         super.onResume();
         web.onResume();
         web.evaluateJavascript("window.onNativeResume&&window.onNativeResume()",null);
     }
     @Override protected void onDestroy(){
+        cancelPendingWebPause();
+        pausing=false;
+        pauseSeq++;
         sharing=false;active.clear();stopService(new Intent(this,Projection.class));
         web.destroy();super.onDestroy();
     }
