@@ -15,10 +15,13 @@ export class RealtimePlan {
   this.config=CONFIG[profile]||CONFIG.fluid;this.cap=this.config.cap;
   this.last={};this.cost={};this.busy=false;this.good=0;this.slow=0;this.handTurns=0;
  }
- choose(now,frame,{handsOnly=false,still=false}={}){
+ choose(now,frame,{handsOnly=false,still=false,skip=[]}={}){
   if(this.busy)return null;
-  const keys=handsOnly?['hands']:['hands','body','face'];
-  const due=keys.filter((key,i)=>{
+  const all=handsOnly?['hands']:['hands','body','face'];
+  const keys=all.filter(k=>!skip.includes(k));
+  if(!keys.length)return null;
+  const due=keys.filter(key=>{
+   const i=all.indexOf(key);
    const old=this.last[key];if(!old)return true;
    if(still||old.frame===frame)return false;
    // Avoid starving hands on slow devices; keep secondary models active.
@@ -38,13 +41,15 @@ export class RealtimePlan {
   this.handTurns=key==='hands'?this.handTurns+1:0;
   this.busy=true;return key;
  }
- complete(key,frame,now,ms,{adapt=true,started=now}={}){
+ complete(key,frame,now,ms,{adapt=true,started=now,latencyMs=null,cold=false}={}){
   this.busy=false;this.last[key]={frame,at:started};
-  if(!Number.isFinite(ms)||ms<0)return;
-  this.cost[key]=this.cost[key]===undefined?ms:.8*this.cost[key]+.2*ms;
+  if(cold)return;
+  const metric=Number.isFinite(latencyMs)&&latencyMs>=0?latencyMs:ms;
+  if(!Number.isFinite(metric)||metric<0)return;
+  this.cost[key]=this.cost[key]===undefined?metric:.8*this.cost[key]+.2*metric;
   if(key!=='hands'||!adapt)return;
-  if(ms>62){this.good=0;if(++this.slow>=3){this.cap=Math.max(this.config.min,Math.round(this.cap*.8/16)*16);this.slow=0}}
-  else if(ms<28){this.slow=0;if(++this.good>=40){this.cap=Math.min(this.config.max,this.cap+32);this.good=0}}
+  if(metric>62){this.good=0;if(++this.slow>=3){this.cap=Math.max(this.config.min,Math.round(this.cap*.8/16)*16);this.slow=0}}
+  else if(metric<28){this.slow=0;if(++this.good>=40){this.cap=Math.min(this.config.max,this.cap+32);this.good=0}}
   else{this.slow=this.good=0}
  }
  abort(){this.busy=false}
@@ -56,7 +61,14 @@ export function fitSize(w,h,crop,cap){
 }
 export class LiveMetrics {
  constructor(){this.reset()}
- reset(){this.events={video:[],hands:[],analysis:[],body:[],face:[]};this.ms=null}
+ reset(){this.events={video:[],hands:[],analysis:[],body:[],face:[]};this.wasmMs=null;this.processingMs=null;this.captureToResultMs=null}
+ get ms(){return this.wasmMs}
+ set ms(v){this.wasmMs=v}
+ recordLatency({wasmMs,processingMs,captureToResultMs}={}){
+  if(Number.isFinite(wasmMs)&&wasmMs>=0)this.wasmMs=wasmMs;
+  if(Number.isFinite(processingMs)&&processingMs>=0)this.processingMs=processingMs;
+  if(Number.isFinite(captureToResultMs)&&captureToResultMs>=0)this.captureToResultMs=captureToResultMs;
+ }
  mark(key,now){if(!this.events[key]||!Number.isFinite(now))return;this.events[key].push(now);this.trim(key,now)}
  trim(key,now){const a=this.events[key];while(a.length&&a[0]<now-2000)a.shift()}
  fps(key,now){this.trim(key,now);const a=this.events[key];return a.length>1&&now-a.at(-1)<Math.max(250,2*(a.at(-1)-a[0])/(a.length-1))?(a.length-1)*1000/Math.max(1,a.at(-1)-a[0]):0}

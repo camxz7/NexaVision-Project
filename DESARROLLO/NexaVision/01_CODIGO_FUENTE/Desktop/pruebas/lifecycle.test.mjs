@@ -16,6 +16,7 @@ test('background pause, resume and Worker recovery',{timeout:60000},async()=>{
  Object.assign(video,{videoWidth:640,videoHeight:480,readyState:2,currentTime:0,paused:false,ended:false,load(){},
   play:async()=>{clearInterval(timer);timer=setInterval(()=>{frames++;video.currentTime+=1/30;const c=callback;callback=null;c?.(performance.now())},33)},
   pause:()=>clearInterval(timer),requestVideoFrameCallback(c){callback=c;return 1},cancelVideoFrameCallback(){callback=null}});
+ const screenEvents=[],pauseAcks=[];
  const tracks=[];let calls=0,open=0,maxOpen=0,gate=null;
  const getUserMedia=async()=>{calls++;open++;maxOpen=Math.max(maxOpen,open);if(gate)await gate;open--;const t={live:true,stop(){this.live=false}};tracks.push(t);return {getTracks:()=>[t],getVideoTracks:()=>[t]}};
  const live=()=>tracks.filter(t=>t.live).length;
@@ -23,10 +24,11 @@ test('background pause, resume and Worker recovery',{timeout:60000},async()=>{
  const links=['inicio','modulos','ajustes','ayuda'].map(id=>{const a=el('nav-'+id);a.dataset.panel=id;return a});
  const doc={visibilityState:'visible',getElementById:el,body:el('body'),createElement:()=>el('work'),querySelector:()=>el('nav'),querySelectorAll:()=>links,addEventListener(n,f){this['event_'+n]=f}};
  globalThis.document=doc;globalThis.window=globalThis;globalThis.addEventListener=()=>{};globalThis.location={search:''};globalThis.matchMedia=()=>({matches:true});
+ globalThis.Puente={canShare:()=>false,share(){},stopShare(){},setKeepScreenOn(on){screenEvents.push(!!on)},confirmPause(seq){pauseAcks.push({seq,live:live()})}};
  globalThis.OffscreenCanvas=class{};globalThis.createImageBitmap=async()=>({close(){}});
- let failing=false,requests=0;const workers=[],logs=[];console.warn=m=>logs.push(m);
+ let failing=false,degradeBody=false,requests=0;const requestKeys=[],workers=[],logs=[];console.warn=m=>logs.push(m);
  globalThis.Worker=class{constructor(){workers.push(this)}
-  postMessage(d){requests++;this.gpu=d.gpu;this.t=setTimeout(()=>this.onmessage?.({data:failing?{request:d.request,error:'fallo simulado'}:{request:d.request,value:[],delegate:'mock',ms:20}}),20)}
+  postMessage(d){requests++;requestKeys.push(d.key);this.gpu=d.gpu;this.t=setTimeout(()=>this.onmessage?.({data:failing?{request:d.request,error:'fallo simulado'}:(degradeBody&&d.key==='body'?{request:d.request,value:[],delegate:'mock',ms:0,degraded:true,disabledKey:'body',modelError:'pose error',cold:true}:{request:d.request,value:[],delegate:'mock',ms:20,cold:false})}),20)}
   terminate(){this.dead=true;clearTimeout(this.t)}};
  const page=state=>{doc.visibilityState=state;doc.event_visibilitychange()};
  await import('../web/app.js');
@@ -71,5 +73,33 @@ test('background pause, resume and Worker recovery',{timeout:60000},async()=>{
 
   // Stop and start again gives a fresh set of retries.
   failing=false;el('stop').onclick();await el('camera').onclick();before=requests;await until(()=>requests>before+2);
+
+  // NV-01: native pause confirms only after camera tracks stop, and toggles keep-screen-on.
+  assert.equal(screenEvents.at(-1),true);
+  pauseAcks.length=0;window.onNativePause(7);
+  assert.deepEqual(pauseAcks,[{seq:7,live:0}]);
+  assert.equal(screenEvents.at(-1),false);
+  window.onNativeResume();await until(()=>live()===1&&screenEvents.at(-1)===true);
+  assert.equal(screenEvents.at(-1),true);
+
+  // NV-03: separated latency metrics appear in telemetry without mixing labels.
+  await until(()=>el('perf-metrics').textContent.includes('WASM '));
+  const perf=el('perf-metrics').textContent;
+  assert.match(perf,/WASM \d+ ms/);assert.match(perf,/proc \d+ ms/);assert.match(perf,/captura→res \d+ ms/);
+
+  // NV-08: degraded secondary model keeps hands alive without restarting the Worker.
+  const {EDITION}=await import('../web/edition.mjs');
+  if(!EDITION.lite){
+   el('stop').onclick();degradeBody=true;requestKeys.length=0;const wBefore=workers.length;
+   await el('camera').onclick();
+   await until(()=>requestKeys.includes('body'));
+   await until(()=>el('secondary').textContent.includes('postura desactivada'));
+   assert.equal(workers.length-wBefore,1,'worker not restarted on secondary degradation');
+   const bodyCalls=requestKeys.filter(k=>k==='body').length;
+   const handsBefore=requestKeys.filter(k=>k==='hands').length;
+   await until(()=>requestKeys.filter(k=>k==='hands').length>handsBefore+3);
+   assert.equal(requestKeys.filter(k=>k==='body').length,bodyCalls,'degraded model is skipped');
+   degradeBody=false;
+  }
  }finally{el('stop').onclick();clearInterval(timer)}
 });
