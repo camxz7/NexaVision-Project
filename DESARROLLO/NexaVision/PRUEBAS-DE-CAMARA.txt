@@ -1,0 +1,8 @@
+NexaVision 0.7.0 — Pruebas físicas pendientes
+1. Abre Mi cámara, espera 15 segundos. Anota FPS del vídeo, manos y otros módulos cuando existan; anota ms IA. Prueba 5 veces 30 s.
+2. Abre los cuatro menús y vuelve al visor 5 veces. El stream no debe reiniciarse; el análisis se pausa mientras el visor está oculto. El botón global Detener debe aparecer fuera del visor.
+3. Prueba navegación con teclas en escritorio, orientación vertical y horizontal, recorte explícito y restauración; no debe haber solapamiento con barra del sistema.
+4. Gestos: repite puño, palma, V, pulgar y dedo índice 10 veces por gestos y por condiciones de luz. Registra falsos positivos y rechazos. No se garantiza precisión real.
+5. Comparar Normal y Lite en el mismo equipo, luz y posición. La cámara debería fluir incluso con IA lenta; objetivo >=20 FPS de vídeo, no resultado medido. Lite limita el análisis a una mano; Normal reparte tareas y exige 3 observaciones.
+6. Probar captura de pantalla por separado. El DEX no se recompiló y conserva el tope de ~8 FPS.
+7. Comprueba instalación simultánea Normal/Lite y apertura de cámara en Honor. Si hay error, envía captura y modelo.

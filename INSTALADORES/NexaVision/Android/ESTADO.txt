@@ -1,0 +1,1 @@
+APK reempaquetado y firmado v2, manifiesto y recursos verificados. Compilación nativa e instalación física pendientes.

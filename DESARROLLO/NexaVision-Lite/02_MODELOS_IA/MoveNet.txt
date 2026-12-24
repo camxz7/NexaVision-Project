@@ -1,0 +1,1 @@
+Modelo no incluido: descarga bloqueada por DNS. Obtener MoveNet SinglePose Lightning INT8 v4 desde Google/Kaggle, verificar procedencia y colocar como 01_CODIGO_FUENTE/Desktop/web/models/movenet_lightning_int8.tflite. Requiere TensorFlow compatible. Adaptador experimental solo Python.

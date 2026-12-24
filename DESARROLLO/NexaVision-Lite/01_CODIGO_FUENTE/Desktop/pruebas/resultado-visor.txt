@@ -1,0 +1,4 @@
+Counter({('Papel', 'Papel'): 25, ('Tijera', 'Tijera'): 24, ('Ninguna', 'Ninguna'): 24, ('Piedra', 'Piedra'): 23, ('Piedra', 'Ninguna'): 2, ('Tijera', 'Ninguna'): 1, ('Ninguna', 'Papel'): 1})
+Aciertos 96 de 100
+Counter({('Papel', 'Papel'): 25, ('Piedra', 'Piedra'): 24, ('Tijera', 'Tijera'): 24, ('Ninguna', 'Ninguna'): 22, ('Ninguna', 'Papel'): 2, ('Piedra', 'Ninguna'): 1, ('Tijera', 'Ninguna'): 1, ('Ninguna', 'Piedra'): 1})
+Aciertos 95 de 100

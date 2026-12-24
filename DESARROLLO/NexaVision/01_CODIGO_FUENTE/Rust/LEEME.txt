@@ -1,0 +1,3 @@
+Candidato Rust experimental; no compilado ni incluido en el motor activo.
+Objetivo: realce de baja luz sobre RGBA, conservando alfa. Ejecuta cargo test en nexavision-kernels con Rust estable.
+Siguiente fase: compilar una interfaz WebAssembly, comparar contra JavaScript con los mismos cuadros RGBA y medir tiempo de CPU incluyendo copia de memoria JS/WASM, latencia de deteccion completa, FPS y consumo. Integrar solo si se verifica paridad y mejora real. MediaPipe ya ejecuta sus modelos mediante WASM; no sustituirlo sin benchmark.

@@ -1,0 +1,6 @@
+victory Tijera esperado: Tijera OK
+fist Piedra esperado: Piedra OK
+burger Sin manos detectadas esperado: Sin manos detectadas OK
+cat Sin manos detectadas esperado: Sin manos detectadas OK
+dog Sin manos detectadas esperado: Sin manos detectadas OK
+Ancho móvil sin desbordamiento; excepciones: []

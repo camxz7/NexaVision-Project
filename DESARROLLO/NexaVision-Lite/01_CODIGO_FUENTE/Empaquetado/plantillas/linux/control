@@ -1,0 +1,6 @@
+Package: nexavision-lite
+Version: 0.7.0
+Architecture: all
+Depends: python3 (>= 3.9)
+Maintainer: NexaVision <local@localhost>
+Description: NexaVision Lite visor local de gestos

@@ -1,0 +1,7 @@
+NexaVision Lite 0.7.0
+Desde la raíz del ZIP abre INSTALADORES/NexaVision-Lite y elige tu sistema.
+Android: NexaVision-Lite-Android-0.7.0-prueba.apk, Android 10+ (API 29); firma v2 independiente verificada, DEX anterior, no prueba de instalación real. Identificador local.nexavision.liteui. El APK de Lite y el normal tienen identidad distinta comprobada en manifiesto y tabla de recursos; la instalación simultánea está pendiente de prueba física.
+Windows: EXE x64/x86/ARM64. Requiere Python 3.9+ en PATH. Abre Iniciar-NexaVision.cmd en %LOCALAPPDATA%\NexaVision Lite\0.7.0.
+Linux: DEB y RPM experimental; comando nexavision-lite. RPM no firmado, no probado por rpm/dnf.
+macOS: NexaVision Lite.app o su ZIP. Requiere Python 3.9+. Sin firma ni notarización.
+No hay MSI, DMG ni AppImage 0.7.0. Los binarios Windows/macOS/Android no se ejecutaron nativamente.

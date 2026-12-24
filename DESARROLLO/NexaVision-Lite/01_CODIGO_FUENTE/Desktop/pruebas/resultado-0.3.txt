@@ -1,0 +1,270 @@
+TAP version 13
+# Subtest: Dedos 1 · sin mano
+ok 1 - Dedos 1 · sin mano
+  ---
+  duration_ms: 2.277684
+  type: 'test'
+  ...
+# Subtest: Dedos 2 · orden y nombres
+ok 2 - Dedos 2 · orden y nombres
+  ---
+  duration_ms: 0.80334
+  type: 'test'
+  ...
+# Subtest: Dedos 3 · dos manos
+ok 3 - Dedos 3 · dos manos
+  ---
+  duration_ms: 0.437399
+  type: 'test'
+  ...
+# Subtest: Dedos 4 · índice recto
+ok 4 - Dedos 4 · índice recto
+  ---
+  duration_ms: 0.225312
+  type: 'test'
+  ...
+# Subtest: Dedos 5 · punta fuera
+ok 5 - Dedos 5 · punta fuera
+  ---
+  duration_ms: 0.157284
+  type: 'test'
+  ...
+# Subtest: Dedos 6 · índice flexionado
+ok 6 - Dedos 6 · índice flexionado
+  ---
+  duration_ms: 0.350264
+  type: 'test'
+  ...
+# Subtest: Brazos 1 · sin postura
+ok 7 - Brazos 1 · sin postura
+  ---
+  duration_ms: 2.910121
+  type: 'test'
+  ...
+# Subtest: Brazos 2 · codo a 90 grados
+ok 8 - Brazos 2 · codo a 90 grados
+  ---
+  duration_ms: 1.60269
+  type: 'test'
+  ...
+# Subtest: Brazos 3 · extendido
+ok 9 - Brazos 3 · extendido
+  ---
+  duration_ms: 0.506805
+  type: 'test'
+  ...
+# Subtest: Brazos 4 · muñeca oculta
+ok 10 - Brazos 4 · muñeca oculta
+  ---
+  duration_ms: 0.873372
+  type: 'test'
+  ...
+# Subtest: Brazos 5 · un solo brazo
+ok 11 - Brazos 5 · un solo brazo
+  ---
+  duration_ms: 0.300068
+  type: 'test'
+  ...
+# Subtest: Brazos 6 · puntos superpuestos
+ok 12 - Brazos 6 · puntos superpuestos
+  ---
+  duration_ms: 0.096929
+  type: 'test'
+  ...
+# Subtest: Cuerpo 1 · sin datos
+ok 13 - Cuerpo 1 · sin datos
+  ---
+  duration_ms: 0.431643
+  type: 'test'
+  ...
+# Subtest: Cuerpo 2 · nariz
+ok 14 - Cuerpo 2 · nariz
+  ---
+  duration_ms: 0.268759
+  type: 'test'
+  ...
+# Subtest: Cuerpo 3 · caderas visibles
+ok 15 - Cuerpo 3 · caderas visibles
+  ---
+  duration_ms: 0.138231
+  type: 'test'
+  ...
+# Subtest: Cuerpo 4 · rodilla derecha oculta
+ok 16 - Cuerpo 4 · rodilla derecha oculta
+  ---
+  duration_ms: 0.0876
+  type: 'test'
+  ...
+# Subtest: Cuerpo 5 · tobillo fuera
+ok 17 - Cuerpo 5 · tobillo fuera
+  ---
+  duration_ms: 0.067499
+  type: 'test'
+  ...
+# Subtest: Cuerpo 6 · sin pies
+ok 18 - Cuerpo 6 · sin pies
+  ---
+  duration_ms: 0.068906
+  type: 'test'
+  ...
+# Subtest: Etiquetas 1 · límites y solapamiento
+ok 19 - Etiquetas 1 · límites y solapamiento
+  ---
+  duration_ms: 0.981428
+  type: 'test'
+  ...
+# Subtest: Etiquetas 2 · límites y solapamiento
+ok 20 - Etiquetas 2 · límites y solapamiento
+  ---
+  duration_ms: 0.371794
+  type: 'test'
+  ...
+# Subtest: Etiquetas 3 · límites y solapamiento
+ok 21 - Etiquetas 3 · límites y solapamiento
+  ---
+  duration_ms: 0.296545
+  type: 'test'
+  ...
+# Subtest: Etiquetas 4 · límites y solapamiento
+ok 22 - Etiquetas 4 · límites y solapamiento
+  ---
+  duration_ms: 0.980818
+  type: 'test'
+  ...
+# Subtest: Etiquetas 5 · límites y solapamiento
+ok 23 - Etiquetas 5 · límites y solapamiento
+  ---
+  duration_ms: 0.626203
+  type: 'test'
+  ...
+# Subtest: Etiquetas 6 · límites y solapamiento
+ok 24 - Etiquetas 6 · límites y solapamiento
+  ---
+  duration_ms: 3.778203
+  type: 'test'
+  ...
+# OK 200 trayectorias simuladas
+# Subtest: pruebas/movimiento.mjs
+ok 2 - pruebas/movimiento.mjs
+  ---
+  duration_ms: 125.464012
+  type: 'test'
+  ...
+# Subtest: rostro ausente
+ok 26 - rostro ausente
+  ---
+  duration_ms: 1.673752
+  type: 'test'
+  ...
+# Subtest: rostro abierto
+ok 27 - rostro abierto
+  ---
+  duration_ms: 0.964057
+  type: 'test'
+  ...
+# Subtest: rostro cerrado
+ok 28 - rostro cerrado
+  ---
+  duration_ms: 0.328841
+  type: 'test'
+  ...
+# Subtest: rostro boca
+ok 29 - rostro boca
+  ---
+  duration_ms: 0.450888
+  type: 'test'
+  ...
+# Subtest: rostro nariz fuera
+ok 30 - rostro nariz fuera
+  ---
+  duration_ms: 0.315592
+  type: 'test'
+  ...
+# Subtest: rostro ancho cero
+ok 31 - rostro ancho cero
+  ---
+  duration_ms: 0.143704
+  type: 'test'
+  ...
+# Subtest: palma ausente
+ok 32 - palma ausente
+  ---
+  duration_ms: 1.270387
+  type: 'test'
+  ...
+# Subtest: palma visible
+ok 33 - palma visible
+  ---
+  duration_ms: 0.201503
+  type: 'test'
+  ...
+# Subtest: palma dos
+ok 34 - palma dos
+  ---
+  duration_ms: 0.363486
+  type: 'test'
+  ...
+# Subtest: palma oculta
+ok 35 - palma oculta
+  ---
+  duration_ms: 1.358164
+  type: 'test'
+  ...
+# Subtest: palma centro
+ok 36 - palma centro
+  ---
+  duration_ms: 0.452218
+  type: 'test'
+  ...
+# Subtest: luz negro
+ok 37 - luz negro
+  ---
+  duration_ms: 0.358479
+  type: 'test'
+  ...
+# Subtest: luz oscuro
+ok 38 - luz oscuro
+  ---
+  duration_ms: 0.17353
+  type: 'test'
+  ...
+# Subtest: luz normal
+ok 39 - luz normal
+  ---
+  duration_ms: 0.083652
+  type: 'test'
+  ...
+# Subtest: luz IR
+ok 40 - luz IR
+  ---
+  duration_ms: 0.075504
+  type: 'test'
+  ...
+# Subtest: luz claro
+ok 41 - luz claro
+  ---
+  duration_ms: 0.172774
+  type: 'test'
+  ...
+# Subtest: luz blanco
+ok 42 - luz blanco
+  ---
+  duration_ms: 0.132959
+  type: 'test'
+  ...
+# OK: 1000 transiciones sintéticas, cambios de detector, oclusión y baja confianza
+# Subtest: test_rules.mjs
+ok 4 - test_rules.mjs
+  ---
+  duration_ms: 72.445053
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 218.639367

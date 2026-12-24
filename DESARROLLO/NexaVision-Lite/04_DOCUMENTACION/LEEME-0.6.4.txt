@@ -1,0 +1,6 @@
+NexaVision - revisión de empaquetado 0.6.4
+La aplicación conserva la versión y modelos de 0.6.3.
+RPM: archivo experimental real, sin firma, no validado por rpm/dnf. Se verificó con libarchive y se inició el servidor desde el contenido extraído. Construcción de producción: ejecutar 01_CODIGO_FUENTE/Empaquetado/build-rpm.sh en Fedora/RHEL con rpm-build y dpkg.
+APP: carpeta macOS real, no binario autónomo; requiere Python >=3.9 instalado y un navegador compatible. Mejorado icono ICNS y detección de Python. Sin prueba en macOS, firmado ni notarizado. Abrir mediante Finder después de instalar Python conforme a política de seguridad del equipo.
+MSI y DMG: todavía no generados, no existen archivos de sustitución. Se incluyen las recetas y .github/workflows/paquetes-nativos.yml para ejecutar en un repositorio privado autorizado. Los runners necesitan los archivos del proyecto, herramientas y red. El flujo no fue ejecutado. La firma ad hoc de macOS en el flujo no equivale a Developer ID ni notarización.
+Las pruebas anteriores son históricas, no se repitieron todos los modelos, ni se probó cámara física.

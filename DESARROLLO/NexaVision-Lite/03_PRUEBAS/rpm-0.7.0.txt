@@ -1,0 +1,6 @@
+OK libarchive: 43 entradas; contenido y permisos idénticos al DEB
+OK encabezados, nombre/arquitectura, tamaños y hashes de carga
+OK HTTP y bytes: index.html
+OK HTTP y bytes: app.js
+OK HTTP y bytes: models/gesture_recognizer.task
+NO probado por rpm/dnf ni instalación nativa. Sin firma.

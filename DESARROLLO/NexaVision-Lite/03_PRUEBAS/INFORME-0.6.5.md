@@ -1,0 +1,11 @@
+# Revisión 0.6.5
+- Interfaz común: visor, detección anatómica, ajustes, ayuda y estado de motor. Conserva los identificadores y el código de detección previo.
+- 41 pruebas Node de anatomía, etiquetas, rostro, palmas e iluminación; 9 unitarias Python; 200 trayectorias y 1000 transiciones sintéticas: superadas.
+- 10 comprobaciones estáticas de contrato, controles, recursos HTTP y copias entre plataformas: superadas.
+- El nuevo DEB fue generado; RPM experimental verificado con libarchive (36 entradas), contenido/permisos idénticos al DEB y cinco recursos HTTP.
+- Chromium no pudo iniciarse: falta el binario real. Prueba visual responsive e inferencia con cámara simulada no ejecutadas. El script se conserva para repetir localmente.
+- Windows: encabezados PE de los tres lanzadores previos identificados; no se ejecutaron en Windows.
+- macOS: plist actualizado y recursos compartidos idénticos; no hay prueba nativa ni firma.
+- Android: no existe SDK de compilación disponible; APK previo preservado. No se generó un APK 0.6.5.
+- No se han calificado nuevos modelos RTMPose/RTMW.
+- Pendiente prueba real: mínimo 10 secuencias por escenario (luz baja, oclusión, dedos superpuestos, manos cruzadas, movimiento rápido, ninguna mano). Registrar falsos positivos, fallos, FPS y latencia, por plataforma. No confundir pruebas de lógica con precisión de cámara.

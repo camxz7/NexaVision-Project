@@ -1,0 +1,10 @@
+[package]
+name = "nexavision-kernels"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["rlib"]
+[profile.release]
+lto = true
+codegen-units = 1

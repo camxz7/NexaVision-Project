@@ -1,0 +1,32 @@
+✔ Dedos 1 · sin mano (1.902176ms)
+✔ Dedos 2 · orden y nombres (0.518471ms)
+✔ Dedos 3 · dos manos (0.298469ms)
+✔ Dedos 4 · índice recto (0.176195ms)
+✔ Dedos 5 · punta fuera (0.181713ms)
+✔ Dedos 6 · índice flexionado (0.156736ms)
+✔ Brazos 1 · sin postura (0.242645ms)
+✔ Brazos 2 · codo a 90 grados (0.189686ms)
+✔ Brazos 3 · extendido (0.18633ms)
+✔ Brazos 4 · muñeca oculta (0.273772ms)
+✔ Brazos 5 · un solo brazo (0.185069ms)
+✔ Brazos 6 · puntos superpuestos (0.158579ms)
+✔ Cuerpo 1 · sin datos (0.405792ms)
+✔ Cuerpo 2 · nariz (0.372782ms)
+✔ Cuerpo 3 · caderas visibles (0.270938ms)
+✔ Cuerpo 4 · rodilla derecha oculta (0.150216ms)
+✔ Cuerpo 5 · tobillo fuera (0.13262ms)
+✔ Cuerpo 6 · sin pies (0.122665ms)
+✔ Etiquetas 1 · límites y solapamiento (1.662054ms)
+✔ Etiquetas 2 · límites y solapamiento (0.124107ms)
+✔ Etiquetas 3 · límites y solapamiento (0.108363ms)
+✔ Etiquetas 4 · límites y solapamiento (0.304589ms)
+✔ Etiquetas 5 · límites y solapamiento (0.261133ms)
+✔ Etiquetas 6 · límites y solapamiento (0.242536ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 229.933846

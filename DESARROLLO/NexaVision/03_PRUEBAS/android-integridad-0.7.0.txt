@@ -1,0 +1,5 @@
+OK CRC, DEX and binary manifest; entries: 31
+Native libraries: 0
+SHA256: 5f8109901a7f6d3b108dcdf215ef2d0b108427dfc6c573674d4da76c9624054b
+OK signature and signed APK data digest: 0x7109871a certificate: 11e012a1de9decd2540ff8cd053a6dabb3ff3b305022b5bee95044fd803f5ce3
+No device installation tested.

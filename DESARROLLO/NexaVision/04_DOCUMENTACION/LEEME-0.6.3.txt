@@ -1,0 +1,12 @@
+NexaVision 0.6.3: versión normal, avance de empaquetado (no comercial).
+Extraiga el ZIP completo.
+
+Android: abra 00_INSTALADORES/Android/NexaVision-Android-0.6.3-prueba.apk en un teléfono Android 9+ compatible. Es una compilación de prueba sin verificación en dispositivo. Permita instalar desde la fuente que utiliza únicamente si confía en el archivo y autoriza el permiso de cámara. Retire el permiso de instalación desde esa fuente cuando termine.
+Linux: DEB conservado; sudo apt install ./00_INSTALADORES/Linux/NexaVision_0.6.1_all.deb. Alternativamente chmod +x NexaVision-0.6.3-x86_64.AppImage y ejecútelo desde la carpeta Linux. Si FUSE no está disponible, ./NexaVision-0.6.3-x86_64.AppImage --appimage-extract-and-run. Se comprobó extracción y arranque desde squashfs-root/AppRun.
+Windows: ejecutar el EXE correspondiente a 386/amd64/arm64; requiere Python y conservar toda la estructura. No incluye MSI compilado.
+macOS: APP sin firma requiere Python. DMG pendiente.
+No instalar para funciones críticas de seguridad; queda pendiente validación real por dispositivo.
+
+El motor principal disponible incluye MediaPipe y sus modelos existentes. MoveNet sigue sin incluirse: no se completó la descarga de pesos ni la inferencia. Desktop --python requiere instalar requirements.txt. Todas las capturas requieren consentimiento.
+
+Recetas para formatos restantes: 01_CODIGO_FUENTE/Empaquetado. build-rpm.sh requiere rpm, rpmbuild, dpkg-deb; build-msi.ps1 requiere WiX Toolset 3 (heat, candle, light) en Windows; build-dmg.sh requiere macOS con hdiutil. Son recetas no compiladas. La MSI prevista requiere Python instalado. La DMG prevista empaqueta la APP no firmada. AppImage puede regenerarse mediante build-appimage.sh con mksquashfs y RUNTIME del tipo 2.

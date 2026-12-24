@@ -1,0 +1,4 @@
+NexaVision Lite 0.7.0
+Lite: una mano, dedos, palmas, movimiento de mano y trayectoria. No carga rostro/postura, cuenta con un único modelo. Perfil inicial 320 px, adaptación 240-384 px (Fluido).
+Menú inferior con cuatro pantallas. Al salir del visor, se pausa el análisis, no se reinicia el stream. Detener disponible desde otros menús.
+Lee GUIA-INSTALACION.txt y 03_PRUEBAS/INFORME-0.7.0.md.

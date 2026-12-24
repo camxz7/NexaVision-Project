@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=NexaVision Lite
+Exec=nexavision-lite
+Icon=nexavision-lite
+Type=Application
+Categories=Utility;
+Terminal=true

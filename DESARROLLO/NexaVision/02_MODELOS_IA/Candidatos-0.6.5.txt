@@ -1,0 +1,7 @@
+MediaPipe: motor incluido, conservado.
+RTMPose Hand: candidato para validación secundaria de 21 puntos.
+RTMW: candidato para estimación contextual de cuerpo completo.
+HaMeR: investigación opcional de reconstrucción 3D.
+No se han incluido pesos nuevos ni se han simulado resultados de estos modelos.
+Pendiente: comprobar licencias de pesos, disponibilidad ONNX, rendimiento y precisión en el mismo conjunto de imágenes autorizadas.
+Fuentes: https://github.com/open-mmlab/mmpose ; https://github.com/geopavlakos/hamer

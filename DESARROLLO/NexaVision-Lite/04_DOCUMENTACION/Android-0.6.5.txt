@@ -1,0 +1,6 @@
+ANDROID — APK de prueba 0.6.3
+1. Extrae el ZIP y abre NexaVision-Android-0.6.3-prueba.apk.
+2. Android 9 o superior, WebView actualizado y cámara autorizada.
+3. El APK tiene firma de prueba; no es lanzamiento comercial y no se ha probado en teléfono real.
+Si hay otra versión instalada con distinta firma, Android puede rechazar la actualización. Conserva datos importantes antes de desinstalar.
+IMPORTANTE: el nuevo diseño 0.6.5 está en 01_CODIGO_FUENTE/Android/web. El APK incluido es el anterior y no incorpora el rediseño. Para compilar el nuevo se necesita JDK, Android SDK 35 y build-tools configurados; consulta Android/android/build.sh. No se dispone de ese SDK en este entorno.

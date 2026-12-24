@@ -1,0 +1,12 @@
+test_android_10_to_16 (__main__.AndroidConfig.test_android_10_to_16) ... ok
+test_build_minimum_matches (__main__.AndroidConfig.test_build_minimum_matches) ... ok
+test_minimum (__main__.AndroidConfig.test_minimum) ... ok
+test_no_maximum (__main__.AndroidConfig.test_no_maximum) ... ok
+test_old_versions (__main__.AndroidConfig.test_old_versions) ... ok
+test_signing_key_persistent (__main__.AndroidConfig.test_signing_key_persistent) ... ok
+test_target (__main__.AndroidConfig.test_target) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK

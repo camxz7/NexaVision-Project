@@ -1,0 +1,8 @@
+NexaVision 0.3 — versión de desarrollo
+Windows: ejecutar Iniciar-Windows.cmd con Python 3 instalado.
+Linux: ejecutar sh Iniciar-Linux.sh.
+macOS: ejecutar sh Iniciar-macOS.command desde Terminal.
+El modo predeterminado usa MediaPipe en navegador local con WebGL2. Para motor Python: usar Python 3.10–3.12, instalar requirements.txt en entorno virtual y ejecutar python puente.py --python.
+Android: código Java/WebView y modelos locales; compilar android/build.sh con SDK 35, build-tools 35, JDK y ANDROID_HOME. No incluye APK nuevo: SDK no disponible. Android 9+ con WebView compatible. Firma de prueba no sirve para distribución comercial.
+Modo baja luz: realce gamma, no visión en oscuridad absoluta. IR: conserva imagen de cámara infrarroja real. No identifica edad ni interpreta palabras. Usar cámaras autorizadas.
+Pruebas actuales: 43/43 pruebas unitarias Node (incluye 6 rostro, 5 palmas, 6 iluminación). Chromium bloqueó acceso local por política del entorno; no se validó interfaz real, cámaras ni compilaciones nativas. Los resultados anteriores son históricos.

@@ -1,0 +1,29 @@
+test_ble_gap (__main__.Enlace.test_ble_gap) ... ok
+test_demo_gap (__main__.Enlace.test_demo_gap) ... ok
+test_disconnect (__main__.Enlace.test_disconnect) ... ok
+test_ethernet (__main__.Enlace.test_ethernet) ... ok
+test_invalid (__main__.Enlace.test_invalid) ... ok
+test_linux (__main__.Enlace.test_linux) ... ok
+test_linux_disconnected (__main__.Enlace.test_linux_disconnected) ... ok
+test_mac (__main__.Enlace.test_mac) ... ok
+test_missing (__main__.Enlace.test_missing) ... ok
+test_no_ids (__main__.Enlace.test_no_ids) ... ok
+test_permission_denied (__main__.Enlace.test_permission_denied) ... ok
+test_refresh (__main__.Enlace.test_refresh) ... ok
+test_timeout (__main__.Enlace.test_timeout) ... ok
+test_two_adapters (__main__.Enlace.test_two_adapters) ... ok
+test_windows_en (__main__.Enlace.test_windows_en) ... ok
+test_windows_encoding (__main__.Enlace.test_windows_encoding) ... ok
+test_windows_es (__main__.Enlace.test_windows_es) ... ok
+test_api (__main__.Web.test_api) ... ok
+test_cross_origin (__main__.Web.test_cross_origin) ... ok
+test_demo_bounds (__main__.Web.test_demo_bounds) ... ok
+test_host (__main__.Web.test_host) ... ok
+test_mode (__main__.Web.test_mode) ... ok
+test_read_only (__main__.Web.test_read_only) ... ok
+test_token (__main__.Web.test_token) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.511s
+
+OK

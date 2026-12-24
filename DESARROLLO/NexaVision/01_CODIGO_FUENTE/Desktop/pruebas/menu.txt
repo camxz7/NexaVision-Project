@@ -1,0 +1,7 @@
+1150 A1 Pulgar · recto     A2 Índice · recto     A3 Medio · recto     A4 Anular · flexionado     A5 Meñique · flexionado
+1150 Brazos    Izquierdo · 172° · extendido     Derecho · 175° · extendido     H hombro · C codo · M muñeca
+N Nariz · visible     Ca Caderas · ambos lados     R Rodillas · ambos lados     T Tobillos · ambos lados     Ta Talones · ambos lados     P Pies · ambos lados
+390 A1 Pulgar · recto     A2 Índice · recto     A3 Medio · recto     A4 Anular · flexionado     A5 Meñique · flexionado
+390 Brazos    Izquierdo · 172° · extendido     Derecho · 175° · extendido     H hombro · C codo · M muñeca
+N Nariz · visible     Ca Caderas · ambos lados     R Rodillas · ambos lados     T Tobillos · ambos lados     Ta Talones · ambos lados     P Pies · ambos lados
+OK · 2 tamaños, 2 motores, 3 modos y cámara simulada

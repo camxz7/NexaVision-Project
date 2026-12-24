@@ -1,0 +1,19 @@
+APK 1: CRC OK
+APK 2: manifiesto y DEX
+APK 3: todos los assets coinciden
+APK 4: sin bibliotecas ABI propias
+APK 5: alineación OK
+APK 6: firma OK
+AppImage 1: magic correcto
+AppImage 2: extracción completa
+AppImage 3: todos los recursos coinciden con fuente
+AppImage 4: servidor iniciado
+HTTP 200 y bytes correctos: index.html
+HTTP 200 y bytes correctos: app.js
+HTTP 200 y bytes correctos: models/gesture_recognizer.task
+HTTP 200 y bytes correctos: models/pose_landmarker_lite.task
+HTTP 200 y bytes correctos: models/face_landmarker.task
+AppImage 10: cierre sin errores
+Windows PE arquitectura verificada: NexaVision-386.exe
+Windows PE arquitectura verificada: NexaVision-amd64.exe
+Windows PE arquitectura verificada: NexaVision-arm64.exe

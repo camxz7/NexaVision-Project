@@ -1,0 +1,7 @@
+SIMULACIÓN DE PLANIFICACIÓN, NO FPS MEDIDOS EN HONOR
+{"mode":"Todos","cost_ms":{"hands":18,"body":45,"face":35},"video_fuente_fps":30,"hands_fps":25.47,"body_fps":2.8,"face_fps":2.27}
+{"mode":"Solo manos","cost_ms":{"hands":18,"body":45,"face":35},"video_fuente_fps":30,"hands_fps":30,"body_fps":0,"face_fps":0}
+{"mode":"Todos","cost_ms":{"hands":40,"body":90,"face":75},"video_fuente_fps":30,"hands_fps":17.47,"body_fps":1.8,"face_fps":1.8}
+{"mode":"Solo manos","cost_ms":{"hands":40,"body":90,"face":75},"video_fuente_fps":30,"hands_fps":24.93,"body_fps":0,"face_fps":0}
+{"mode":"Todos","cost_ms":{"hands":330,"body":330,"face":330},"video_fuente_fps":30,"hands_fps":2.47,"body_fps":0.27,"face_fps":0.27}
+{"mode":"Solo manos","cost_ms":{"hands":330,"body":330,"face":330},"video_fuente_fps":30,"hands_fps":3,"body_fps":0,"face_fps":0}

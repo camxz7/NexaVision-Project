@@ -1,0 +1,9 @@
+OK plist y lanzador ejecutable
+OK icono ICNS
+OK sintaxis y opciones de Python
+OK HTTP: index.html
+OK HTTP: app.js
+OK HTTP: anatomia.mjs
+OK HTTP: models/gesture_recognizer.task
+OK HTTP: models/face_landmarker.task
+Pruebas en Linux, no en macOS. Sin codesign, notarización ni prueba Finder.

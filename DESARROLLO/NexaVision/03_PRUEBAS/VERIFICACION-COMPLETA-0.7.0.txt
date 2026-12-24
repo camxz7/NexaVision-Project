@@ -1,0 +1,230 @@
+Integridad SHA256 correcta.
+✔ Dedos 1 · sin mano (1.424236ms)
+✔ Dedos 2 · orden y nombres (0.396698ms)
+✔ Dedos 3 · dos manos (0.265651ms)
+✔ Dedos 4 · índice recto (0.096786ms)
+✔ Dedos 5 · punta fuera (0.151048ms)
+✔ Dedos 6 · índice flexionado (0.141193ms)
+✔ Brazos 1 · sin postura (0.255155ms)
+✔ Brazos 2 · codo a 90 grados (0.173051ms)
+✔ Brazos 3 · extendido (0.163026ms)
+✔ Brazos 4 · muñeca oculta (0.224068ms)
+✔ Brazos 5 · un solo brazo (0.193902ms)
+✔ Brazos 6 · puntos superpuestos (0.111447ms)
+✔ Cuerpo 1 · sin datos (0.402316ms)
+✔ Cuerpo 2 · nariz (0.154152ms)
+✔ Cuerpo 3 · caderas visibles (0.166711ms)
+✔ Cuerpo 4 · rodilla derecha oculta (0.131438ms)
+✔ Cuerpo 5 · tobillo fuera (0.129165ms)
+✔ Cuerpo 6 · sin pies (0.982891ms)
+✔ Etiquetas 1 · límites y solapamiento (0.611841ms)
+✔ Etiquetas 2 · límites y solapamiento (0.125739ms)
+✔ Etiquetas 3 · límites y solapamiento (0.122715ms)
+✔ Etiquetas 4 · límites y solapamiento (0.128554ms)
+✔ Etiquetas 5 · límites y solapamiento (0.097837ms)
+✔ Etiquetas 6 · límites y solapamiento (0.092269ms)
+✔ mock camera continues during 330ms AI, crop stays explicit, stop terminates worker (1594.532535ms)
+✔ edition version and name (0.755038ms)
+✔ edition max hands and confirmation (0.106691ms)
+✔ Lite actual model resources reduced; full includes all (0.315595ms)
+✔ lite resolution lower than normal (0.114522ms)
+✔ lite resolution adaptive bounds (0.176656ms)
+✔ lite hands only independent of frame count (0.204569ms)
+✔ navigation invalid hash safe (0.156246ms)
+✔ navigation valid hash (0.105799ms)
+✔ navigation arrows wrap (0.232049ms)
+✔ navigation Home and End (0.185059ms)
+✔ navigation unrelated key ignored (0.117177ms)
+✔ navigation single visible pane and one current link (0.27889ms)
+✔ confirmation cannot come from repaint or duplicate sample (0.744181ms)
+✔ confirmation requires independent consecutive samples (0.153682ms)
+✔ change of gesture resets confirmation (0.089625ms)
+✔ displacement resets ambiguous hand continuity (0.101192ms)
+✔ occlusion, count change and stale result clear confirmation (0.091188ms)
+✔ still image permits one high-confidence label (0.047301ms)
+✔ crop: portrait center maps to image center (1.418727ms)
+✔ crop: horizontal image ignores top letterbox (0.120341ms)
+✔ crop: horizontal image maps center (0.123005ms)
+✔ crop: invalid view ignored (0.075143ms)
+✔ crop: tap is never selection (0.151018ms)
+✔ crop: tiny swipe ignored (0.25237ms)
+✔ crop: reversed valid selection (0.193271ms)
+✔ crop: letterbox endpoint ignored (0.07957ms)
+✔ cadence: cache hit does not invoke detector (0.213582ms)
+✔ cadence: new pose after interval (0.169435ms)
+✔ cadence: face and pose independent (0.090607ms)
+✔ cadence: clear resets on source change (0.109075ms)
+✔ cadence: still image fresh result (0.071197ms)
+✔ cadence: clock rollback recomputes (0.053521ms)
+✔ mobile: balanced profile 640 without upscale (0.109936ms)
+OK 200 trayectorias simuladas
+✔ pruebas/movimiento.mjs (138.074817ms)
+✔ Resolución 1: perfil ligero (3.843081ms)
+✔ Resolución 2: perfil equilibrado (0.279821ms)
+✔ Resolución 3: detalle vertical (0.130597ms)
+✔ Resolución 4: no amplía una fuente pequeña (0.139651ms)
+✔ Resolución 5: prioridad manos limita tamaño (0.136235ms)
+✔ Resolución 6: recorte conserva proporción (0.087151ms)
+✔ Dibujo 1: un trazo para todas las líneas (0.414785ms)
+✔ Dibujo 2: oculta puntos no visibles (0.264819ms)
+✔ Dibujo 3: no duplica articulaciones (0.19923ms)
+✔ Dibujo 4: rostro fino sin círculos (0.173632ms)
+✔ Dibujo 5: coordenadas conservadas (0.184498ms)
+✔ Dibujo 6: sin detecciones no dibuja puntos (0.126641ms)
+✔ Métricas 1: latencia inicial (0.169616ms)
+✔ Métricas 2: limita publicaciones (0.056716ms)
+✔ Métricas 3: estima FPS y trabajo promedio (0.07933ms)
+✔ Métricas 4: reset elimina datos previos (0.094913ms)
+✔ Métricas 5: descarta tiempos inválidos (0.044857ms)
+✔ first frame prioritizes hands (0.98267ms)
+✔ busy rejects all concurrent requests (0.097887ms)
+✔ secondary models take turns (0.160332ms)
+✔ fast only hands (0.120201ms)
+✔ fast same frame ignored (0.142094ms)
+✔ still image each model once (0.14595ms)
+✔ slow inference shrinks input after consecutive misses (0.154332ms)
+✔ caps bounded on sustained slow inference (0.130377ms)
+✔ stable fast execution can recover resolution (0.144718ms)
+✔ profile reset clears history (0.310037ms)
+✔ started time not completion controls next request (0.131738ms)
+✔ fit portrait preserves ratio (0.458901ms)
+✔ fit does not upscale (0.061793ms)
+✔ fit crop preserves ratio (0.046109ms)
+✔ results expire independent of face (0.216426ms)
+✔ still results persist (0.093561ms)
+✔ priority mode hides secondary results (1.227911ms)
+✔ new source clears data (0.732714ms)
+✔ 30 captured fps separate from 3 detector fps (0.372831ms)
+✔ stopped source rate drops to zero (0.11299ms)
+✔ abort frees scheduler without queuing (0.135344ms)
+✔ worker transfers single bitmap and receives matching result (0.65726ms)
+✔ worker prevents parallel acquisition and pending jobs (0.628988ms)
+✔ worker errors propagated for fallback (0.195334ms)
+✔ worker close rejects active job and terminates (0.168424ms)
+✔ worker ignores obsolete response IDs (1.204044ms)
+✔ trail accumulates nearby visible points (1.768564ms)
+✔ ambiguous two hands clears trail (0.210547ms)
+✔ occlusion clears trail (0.158369ms)
+✔ long gap starts new path (0.189736ms)
+✔ large discontinuity starts new path (0.211068ms)
+✔ bounded history (1.276093ms)
+✔ rostro ausente (1.025275ms)
+✔ rostro abierto (0.224989ms)
+✔ rostro cerrado (0.279692ms)
+✔ rostro boca (0.212901ms)
+✔ rostro nariz fuera (0.127983ms)
+✔ rostro ancho cero (0.132019ms)
+✔ palma ausente (0.482857ms)
+✔ palma visible (0.17278ms)
+✔ palma dos (0.141122ms)
+✔ palma oculta (0.273832ms)
+✔ palma centro (0.251058ms)
+✔ luz negro (0.19953ms)
+✔ luz oscuro (0.133952ms)
+✔ luz normal (0.067271ms)
+✔ luz IR (0.092239ms)
+✔ luz claro (0.072199ms)
+✔ luz blanco (0.082864ms)
+ℹ tests 125
+ℹ suites 0
+ℹ pass 125
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1754.068441
+OK: 1000 transiciones sintéticas, cambios de detector, oclusión y baja confianza
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+test_contrato_js (__main__.UI.test_contrato_js) ... ok
+test_copias (__main__.UI.test_copias) ... ok
+test_escalas (__main__.UI.test_escalas) ... ok
+test_estado_inicial (__main__.UI.test_estado_inicial) ... ok
+test_fuentes (__main__.UI.test_fuentes) ... ok
+test_http (__main__.UI.test_http) ... ok
+test_ids_unicos (__main__.UI.test_ids_unicos) ... ok
+test_modulos (__main__.UI.test_modulos) ... ok
+test_navegacion (__main__.UI.test_navegacion) ... ok
+test_resultados (__main__.UI.test_resultados) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.146s
+
+OK
+test_android_10_to_16 (__main__.AndroidConfig.test_android_10_to_16) ... ok
+test_build_minimum_matches (__main__.AndroidConfig.test_build_minimum_matches) ... ok
+test_minimum (__main__.AndroidConfig.test_minimum) ... ok
+test_no_maximum (__main__.AndroidConfig.test_no_maximum) ... ok
+test_old_versions (__main__.AndroidConfig.test_old_versions) ... ok
+test_signing_key_persistent (__main__.AndroidConfig.test_signing_key_persistent) ... ok
+test_target (__main__.AndroidConfig.test_target) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+Windows x64 PE/ZIP, extract, assets: 27
+Windows x64 HTTP resources OK; no overwrite.
+Windows x86 PE/ZIP, extract, assets: 27
+Windows x86 HTTP resources OK; no overwrite.
+Windows ARM64 PE/ZIP, extract, assets: 27
+Windows ARM64 HTTP resources OK; no overwrite.
+macOS independent APP ZIP, plist, icon, launcher, assets: 27
+macOS HTTP resources OK.
+Android APK CRC, all assets, DEX checksum, two classes OK.
+Native Windows/macOS/Android execution not tested.
+test_android_mime_source (__main__.MobileLayout.test_android_mime_source) ... ok
+test_apk_stored_alignment (__main__.MobileLayout.test_apk_stored_alignment) ... ok
+test_apk_version (__main__.MobileLayout.test_apk_version) ... ok
+test_explicit_crop (__main__.MobileLayout.test_explicit_crop) ... ok
+test_logo_inline (__main__.MobileLayout.test_logo_inline) ... ok
+test_reset (__main__.MobileLayout.test_reset) ... ok
+test_safe_area (__main__.MobileLayout.test_safe_area) ... ok
+test_scroll_without_crop (__main__.MobileLayout.test_scroll_without_crop) ... ok
+test_stage_independent (__main__.MobileLayout.test_stage_independent) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+test_fps_separated (__main__.Contract.test_fps_separated) ... ok
+test_gpu_cpu_fallback (__main__.Contract.test_gpu_cpu_fallback) ... ok
+test_preview_independent (__main__.Contract.test_preview_independent) ... ok
+test_projection_source_not_claimed_binary (__main__.Contract.test_projection_source_not_claimed_binary) ... ok
+test_trail_optional (__main__.Contract.test_trail_optional) ... ok
+test_video_inside_stage (__main__.Contract.test_video_inside_stage) ... ok
+test_video_mode (__main__.Contract.test_video_mode) ... ok
+test_worker_classic (__main__.Contract.test_worker_classic) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
+test_app_label (__main__.Identity.test_app_label) ... ok
+test_classes (__main__.Identity.test_classes) ... ok
+test_compatibility (__main__.Identity.test_compatibility) ... ok
+test_package (__main__.Identity.test_package) ... ok
+test_resource_package (__main__.Identity.test_resource_package) ... ok
+test_version (__main__.Identity.test_version) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+OK
+test_capture_on_tab_change (__main__.Navigation.test_capture_on_tab_change) ... ok
+test_controls (__main__.Navigation.test_controls) ... ok
+test_current (__main__.Navigation.test_current) ... ok
+test_fixed_bottom (__main__.Navigation.test_fixed_bottom) ... ok
+test_initial (__main__.Navigation.test_initial) ... ok
+test_lite_controls_hidden (__main__.Navigation.test_lite_controls_hidden) ... ok
+test_panels (__main__.Navigation.test_panels) ... ok
+test_stop_global (__main__.Navigation.test_stop_global) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK
+PRUEBAS AUTOMÁTICAS COMPLETADAS. La cámara requiere pruebas manuales.

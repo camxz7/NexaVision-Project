@@ -1,0 +1,5 @@
+Linux: sudo apt install ./00_INSTALADORES/Linux/NexaVision_0.6.1_all.deb; ejecutar nexavision.
+Windows: instalar Python 3 y abrir 00_INSTALADORES/Windows/Iniciar.cmd.
+macOS: instalar Python 3, extraer preservando permisos y ejecutar NexaVision.app/Contents/MacOS/NexaVision desde Terminal. APP sin firma, no validada.
+Android: no hay APK; consultar código y script android/build.sh.
+Motor por defecto: navegador local. MoveNet real pendiente.

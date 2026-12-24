@@ -1,0 +1,37 @@
+{
+  "total": 100,
+  "correct": 95,
+  "by": {
+    "rock": {
+      "total": 25,
+      "correct": 23,
+      "predictions": {
+        "Closed_Fist": 23,
+        "unknown": 2
+      }
+    },
+    "paper": {
+      "total": 25,
+      "correct": 25,
+      "predictions": {
+        "Open_Palm": 25
+      }
+    },
+    "scissors": {
+      "total": 25,
+      "correct": 24,
+      "predictions": {
+        "Victory": 24,
+        "unknown": 1
+      }
+    },
+    "none": {
+      "total": 25,
+      "correct": 23,
+      "predictions": {
+        "unknown": 23,
+        "Open_Palm": 2
+      }
+    }
+  }
+}

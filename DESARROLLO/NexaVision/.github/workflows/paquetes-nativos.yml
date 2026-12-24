@@ -1,0 +1,83 @@
+name: NexaVision - paquetes nativos
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and validate RPM
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src fedora:43 bash -exc '
+            dnf install -y rpm-build dpkg python3
+            bash 01_CODIGO_FUENTE/Empaquetado/build-rpm.sh
+            rpm -qip INSTALADORES/Linux/nexavision-0.7.0-1.noarch.rpm
+            rpm -K --nosignature INSTALADORES/Linux/nexavision-0.7.0-1.noarch.rpm
+            dnf install -y ./INSTALADORES/Linux/nexavision-0.7.0-1.noarch.rpm
+            nexavision --help
+            rpm -V nexavision
+            dnf remove -y nexavision
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexaVision-RPM
+          path: INSTALADORES/Linux/*.rpm
+          if-no-files-found: error
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build MSI
+        shell: pwsh
+        run: |
+          if (-not (Get-Command candle.exe -ErrorAction SilentlyContinue)) {
+            if (-not $env:WIX) { choco install wixtoolset --version=3.14.1 -y; if ($LASTEXITCODE) { throw 'WiX installation failed' } }
+            $wix = Get-ChildItem "${env:ProgramFiles(x86)}\WiX Toolset*" -Directory | Select-Object -First 1
+            if (-not $wix) { throw 'WiX 3 not found' }
+            $env:Path = "$($wix.FullName)\bin;$env:Path"
+          }
+          & ./01_CODIGO_FUENTE/Empaquetado/build-msi.ps1
+      - name: Install and uninstall MSI
+        shell: pwsh
+        run: |
+          $msi = (Get-Item 'INSTALADORES/Windows/NexaVision-0.7.0.msi').FullName
+          $p = Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart /l*v install-msi.log" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Install failed: $($p.ExitCode)" }
+          $exe = Join-Path $env:LOCALAPPDATA 'NexaVision\INSTALADORES\Windows\NexaVision-386.exe'
+          if (-not (Test-Path $exe)) { throw 'Launcher missing' }
+          $p = Start-Process msiexec.exe -ArgumentList "/x `"$msi`" /qn /norestart /l*v uninstall-msi.log" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "Uninstall failed: $($p.ExitCode)" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexaVision-MSI
+          path: INSTALADORES/Windows/*.msi
+          if-no-files-found: error
+  macos:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate APP and build unsigned DMG
+        run: |
+          app=INSTALADORES/macOS/NexaVision.app
+          chmod +x "$app/Contents/MacOS/NexaVision"
+          plutil -lint "$app/Contents/Info.plist"
+          "$app/Contents/MacOS/NexaVision" --help
+          codesign --force --sign - "$app"
+          codesign --verify --strict "$app"
+          bash 01_CODIGO_FUENTE/Empaquetado/build-dmg.sh
+          dmg=INSTALADORES/macOS/NexaVision-0.7.0.dmg
+          mount="$(mktemp -d)"
+          hdiutil attach "$dmg" -readonly -nobrowse -mountpoint "$mount"
+          trap 'hdiutil detach "$mount"' EXIT
+          codesign --verify --strict "$mount/NexaVision.app"
+          "$mount/NexaVision.app/Contents/MacOS/NexaVision" --help
+          ditto -c -k --keepParent "$app" NexaVision-macOS-app.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexaVision-macOS
+          path: |
+            INSTALADORES/macOS/*.dmg
+            NexaVision-macOS-app.zip
+          if-no-files-found: error

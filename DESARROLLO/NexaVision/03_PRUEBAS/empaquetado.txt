@@ -1,0 +1,10 @@
+DEB index.html OK
+DEB app.js OK
+DEB models/gesture_recognizer.task OK
+DEB models/pose_landmarker_lite.task OK
+DEB models/face_landmarker.task OK
+APP lanzador en Linux (no macOS) index.html OK
+APP lanzador en Linux (no macOS) app.js OK
+APP lanzador en Linux (no macOS) models/gesture_recognizer.task OK
+APP lanzador en Linux (no macOS) models/pose_landmarker_lite.task OK
+APP lanzador en Linux (no macOS) models/face_landmarker.task OK

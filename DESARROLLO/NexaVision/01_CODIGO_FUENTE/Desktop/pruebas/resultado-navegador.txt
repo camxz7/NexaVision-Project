@@ -1,0 +1,19 @@
+OK permiso denegado
+OK fallo de modelo y cámara liberada
+OK recuperación del modelo sin recargar
+12 derecha ['Sin cambio claro', 'Mano a la derecha'] True
+12 izquierda ['Sin cambio claro', 'Mano a la izquierda'] True
+12 arriba ['Sin cambio claro', 'Mano hacia arriba'] True
+12 abajo ['Sin cambio claro', 'Mano hacia abajo'] True
+12 quieta ['Sin cambio claro'] True
+24 derecha ['Sin cambio claro', 'Mano a la derecha'] True
+24 izquierda ['Sin cambio claro', 'Mano a la izquierda'] True
+24 arriba ['Sin cambio claro', 'Mano hacia arriba'] True
+24 abajo ['Sin cambio claro', 'Mano hacia abajo'] True
+24 quieta ['Sin cambio claro'] True
+Sin señal Sin imagen reciente. Esperando la señal…
+OK pérdida y recuperación de señal
+OK alternancia de zoom, manos, cuerpo y señales
+OK fin de pista y limpieza
+OK tres ciclos de inicio y parada
+Excepciones [] Fallos []

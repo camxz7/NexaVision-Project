@@ -1,0 +1,13 @@
+Parallel unsquashfs: Using 9 processors
+37 inodes (319 blocks) to write
+
+[===============================================================|] 356/356 100%
+
+created 36 files
+created 13 directories
+created 1 symlink
+created 0 devices
+created 0 fifos
+created 0 sockets
+created 0 hardlinks
+AppImage: assets and 5 HTTP resources OK. FUSE not tested.

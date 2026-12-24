@@ -1,0 +1,17 @@
+Found a valid SQUASHFS 4:0 superblock on INSTALADORES/Linux/Versiones-anteriores/NexaVision-0.6.3-x86_64.AppImage.
+Creation or last append time Mon Dec 21 14:18:01 2026
+Filesystem size 20698972 bytes (20213.84 Kbytes / 19.74 Mbytes)
+Compression gzip
+Block size 131072
+Filesystem is exportable via NFS
+Inodes are compressed
+Data is compressed
+Uids/Gids (Id table) are compressed
+Fragments are compressed
+Always-use-fragments option is not specified
+Xattrs are compressed
+Duplicates are removed
+Number of fragments 1
+Number of inodes 49
+Number of ids 1
+Number of xattr ids 0

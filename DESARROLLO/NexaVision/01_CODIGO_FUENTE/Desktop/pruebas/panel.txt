@@ -1,0 +1,8 @@
+OK 1 · inicio inactivo
+OK 2 · respuesta tardía descartada
+OK 3 · doce cambios rápidos
+OK 4 · ancho móvil
+OK 5 · lectura local simulada
+OK 6 · desconexión sin valor residual
+OK 7 · recuperación
+OK 8 · limpieza y cero excepciones

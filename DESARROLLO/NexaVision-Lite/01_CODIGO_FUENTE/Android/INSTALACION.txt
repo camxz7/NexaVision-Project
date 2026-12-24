@@ -1,0 +1,1 @@
+No incluye APK: requiere SDK Android 35 y Java. En Linux/macOS con ANDROID_HOME configurado, ejecutar bash android/build.sh ./instaladores. Firma de prueba; no validado en dispositivo. Motor WebView, no Python.

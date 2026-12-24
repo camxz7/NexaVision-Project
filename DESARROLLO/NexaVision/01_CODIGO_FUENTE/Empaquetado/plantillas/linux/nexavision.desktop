@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=NexaVision
+Exec=nexavision
+Icon=nexavision
+Type=Application
+Categories=Utility;
+Terminal=true

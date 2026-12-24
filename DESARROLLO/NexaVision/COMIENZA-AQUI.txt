@@ -1,0 +1,4 @@
+NexaVision 0.7.0
+Normal: dos manos, dedos, palmas, rostro, postura, brazos, cuerpo, movimiento y trayectoria. Tres modelos independientes. Fluido móvil 448 px iniciales, adaptación 320-576 px; confirmación de tres observaciones independientes.
+Menú inferior con cuatro pantallas. Al salir del visor, se pausa el análisis, no se reinicia el stream. Detener disponible desde otros menús.
+Lee GUIA-INSTALACION.txt y 03_PRUEBAS/INFORME-0.7.0.md.

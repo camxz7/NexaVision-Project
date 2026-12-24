@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NexaVision
+Comment=Visor local de postura y gestos
+Exec=puente-gestos
+Icon=puente
+Terminal=true
+Categories=Utility;Accessibility;

@@ -1,0 +1,15 @@
+test_contrato_js (__main__.UI.test_contrato_js) ... ok
+test_copias (__main__.UI.test_copias) ... ok
+test_escalas (__main__.UI.test_escalas) ... ok
+test_estado_inicial (__main__.UI.test_estado_inicial) ... ok
+test_fuentes (__main__.UI.test_fuentes) ... ok
+test_http (__main__.UI.test_http) ... ok
+test_ids_unicos (__main__.UI.test_ids_unicos) ... ok
+test_modulos (__main__.UI.test_modulos) ... ok
+test_navegacion (__main__.UI.test_navegacion) ... ok
+test_resultados (__main__.UI.test_resultados) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.171s
+
+OK

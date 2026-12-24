@@ -1,0 +1,8 @@
+MACOS — interfaz 0.6.5
+1. Extrae todo el ZIP con una herramienta que preserve permisos.
+2. Instala Python 3.9+ desde python.org.
+3. Abre NexaVision.app (en esta carpeta), con navegador compatible con WebGL2.
+La app es un lanzador con recursos locales, no está firmada ni notarizada y no se ejecutó en macOS. Si el sistema bloquea la apertura, no desactives Gatekeeper: puedes ejecutar el código fuente revisado desde Terminal:
+  cd <carpeta extraída>/01_CODIGO_FUENTE/Desktop
+  python3 puente.py
+No hay DMG nuevo. La versión de recursos y el plist se actualizaron; se requiere prueba nativa.

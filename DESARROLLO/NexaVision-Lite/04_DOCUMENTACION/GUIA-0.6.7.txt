@@ -1,0 +1,8 @@
+NEXAVISION 0.6.7 - GUIA UNICA
+Descomprime el ZIP completo en una carpeta nueva. No ejecutes archivos de otro sistema.
+ANDROID/HONOR: lee INSTALADORES/Android/GUIA-Android-10-16.txt. Abre el .apk extraido, no desde la vista previa del ZIP.
+WINDOWS: Python 3.9+ en PATH y navegador WebGL2. Abre el EXE de instalacion para tu arquitectura. Ve a %LOCALAPPDATA%\NexaVision\0.6.7 y abre Iniciar-NexaVision.cmd. Detalles en INSTALADORES/Windows/INSTALAR-Windows.txt.
+LINUX: elige el DEB, RPM o AppImage segun tu distribucion. Lee INSTALADORES/Linux/GUIA-Linux.txt.
+MACOS: extrae la APP o su ZIP interno y copiala a Aplicaciones. Python 3.9+ requerido. No hay DMG ni firma/notarizacion. Lee INSTALADORES/macOS/INSTALAR-macOS.txt.
+Pruebas automatizadas: Python 3.9+ y Node.js 20+. python VERIFICAR.py. No se instala nada.
+Camara: autoriza solamente tu propia camara o material autorizado. Las pruebas reales se registran en RESULTADOS-CAMARA.csv.

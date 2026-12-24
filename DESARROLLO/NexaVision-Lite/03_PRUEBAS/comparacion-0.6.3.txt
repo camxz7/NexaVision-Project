@@ -1,0 +1,1 @@
+39/39 casos sintéticos de comparación; sin inferencia MoveNet

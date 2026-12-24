@@ -1,0 +1,10 @@
+test_confirmation (test_vigia.Pruebas.test_confirmation) ... ok
+test_csi (test_vigia.Pruebas.test_csi) ... ok
+test_interruption (test_vigia.Pruebas.test_interruption) ... ok
+test_no_signal (test_vigia.Pruebas.test_no_signal) ... ok
+test_zone (test_vigia.Pruebas.test_zone) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.642s
+
+OK

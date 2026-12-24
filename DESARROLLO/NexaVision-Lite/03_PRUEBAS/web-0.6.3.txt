@@ -1,0 +1,53 @@
+✔ Dedos 1 · sin mano (1.696116ms)
+✔ Dedos 2 · orden y nombres (0.512241ms)
+✔ Dedos 3 · dos manos (0.314955ms)
+✔ Dedos 4 · índice recto (0.177217ms)
+✔ Dedos 5 · punta fuera (0.175464ms)
+✔ Dedos 6 · índice flexionado (0.162084ms)
+✔ Brazos 1 · sin postura (0.238759ms)
+✔ Brazos 2 · codo a 90 grados (0.180772ms)
+✔ Brazos 3 · extendido (0.305851ms)
+✔ Brazos 4 · muñeca oculta (0.263257ms)
+✔ Brazos 5 · un solo brazo (0.151769ms)
+✔ Brazos 6 · puntos superpuestos (0.125579ms)
+✔ Cuerpo 1 · sin datos (0.347674ms)
+✔ Cuerpo 2 · nariz (0.183777ms)
+✔ Cuerpo 3 · caderas visibles (0.17261ms)
+✔ Cuerpo 4 · rodilla derecha oculta (0.156295ms)
+✔ Cuerpo 5 · tobillo fuera (0.447955ms)
+✔ Cuerpo 6 · sin pies (0.886315ms)
+✔ Etiquetas 1 · límites y solapamiento (0.412261ms)
+✔ Etiquetas 2 · límites y solapamiento (0.161854ms)
+✔ Etiquetas 3 · límites y solapamiento (0.250888ms)
+✔ Etiquetas 4 · límites y solapamiento (0.369687ms)
+✔ Etiquetas 5 · límites y solapamiento (0.209626ms)
+✔ Etiquetas 6 · límites y solapamiento (0.22534ms)
+OK 200 trayectorias simuladas
+✔ pruebas/movimiento.mjs (140.224151ms)
+✔ rostro ausente (1.552559ms)
+✔ rostro abierto (0.376067ms)
+✔ rostro cerrado (0.369867ms)
+✔ rostro boca (0.196716ms)
+✔ rostro nariz fuera (0.178599ms)
+✔ rostro ancho cero (0.154302ms)
+✔ palma ausente (0.746685ms)
+✔ palma visible (0.245971ms)
+✔ palma dos (0.249406ms)
+✔ palma oculta (0.264118ms)
+✔ palma centro (0.337799ms)
+✔ luz negro (0.353622ms)
+✔ luz oscuro (0.168855ms)
+✔ luz normal (0.07296ms)
+✔ luz IR (0.065108ms)
+✔ luz claro (0.135343ms)
+✔ luz blanco (0.15276ms)
+OK: 1000 transiciones sintéticas, cambios de detector, oclusión y baja confianza
+✔ test_rules.mjs (145.480681ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 168.166212

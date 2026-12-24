@@ -1,0 +1,15 @@
+Grupo 1 aciertos 93 de 100
+Matriz de la versión distribuida
+[[22  0  0  3]
+ [ 0 25  0  0]
+ [ 0  0 24  1]
+ [ 1  2  0 22]]
+Grupo 2 aciertos 93 de 100
+Grupo 3 aciertos 92 de 100
+Grupo 4 aciertos 93 de 100
+Grupo 5 aciertos 95 de 100
+Validación cruzada
+[[106   0   0  19]
+ [  0 125   0   0]
+ [  0   0 121   4]
+ [  5   6   0 114]]

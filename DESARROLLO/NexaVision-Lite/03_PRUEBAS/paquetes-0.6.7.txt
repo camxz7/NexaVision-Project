@@ -1,0 +1,10 @@
+Windows x64 PE/ZIP, extract, assets: 19
+Windows x64 5 HTTP resources OK; no overwrite.
+Windows x86 PE/ZIP, extract, assets: 19
+Windows x86 5 HTTP resources OK; no overwrite.
+Windows ARM64 PE/ZIP, extract, assets: 19
+Windows ARM64 5 HTTP resources OK; no overwrite.
+macOS independent APP ZIP, plist, icon, launcher, assets: 19
+macOS 5 HTTP resources OK.
+Android APK CRC, 19 assets, DEX checksum, two classes OK.
+Native Windows/macOS/Android execution not tested.

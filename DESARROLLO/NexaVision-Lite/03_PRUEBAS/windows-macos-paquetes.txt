@@ -1,0 +1,6 @@
+OK PE, ZIP, extraccion, recursos y no sobrescritura: x64
+OK 5 recursos HTTP: NexaVision
+OK PE, ZIP, extraccion, recursos y no sobrescritura: x86
+OK PE, ZIP, extraccion, recursos y no sobrescritura: ARM64
+OK 5 recursos HTTP: Resources
+No native Windows/macOS execution performed.

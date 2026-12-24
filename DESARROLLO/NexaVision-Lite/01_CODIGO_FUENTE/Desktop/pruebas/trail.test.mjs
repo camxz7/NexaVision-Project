@@ -1,0 +1,10 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {FingerTrail} from '../web/trail.mjs';
+const hand=(x,y,c=1)=>({p:Array.from({length:21},()=>[x,y,c])});
+test('trail accumulates nearby visible points',()=>{const t=new FingerTrail();t.push([hand(.2,.2)],0);t.push([hand(.3,.2)],40);assert.equal(t.points.length,2)});
+test('ambiguous two hands clears trail',()=>{const t=new FingerTrail();t.push([hand(.2,.2)],0);t.push([hand(.3,.2),hand(.4,.2)],40);assert.equal(t.points.length,0)});
+test('occlusion clears trail',()=>{const t=new FingerTrail();t.push([hand(.2,.2)],0);t.push([hand(.3,.2,.1)],40);assert.equal(t.points.length,0)});
+test('long gap starts new path',()=>{const t=new FingerTrail();t.push([hand(.2,.2)],0);t.push([hand(.3,.2)],500);assert.equal(t.points.length,1)});
+test('large discontinuity starts new path',()=>{const t=new FingerTrail();t.push([hand(.2,.2)],0);t.push([hand(.7,.7)],40);assert.equal(t.points.length,1)});
+test('bounded history',()=>{const t=new FingerTrail();for(let i=0;i<200;i++)t.push([hand(.2,.2)],i*10);assert.equal(t.points.length,32);t.trim(3000);assert.equal(t.points.length,0)});

@@ -1,0 +1,1 @@
+Los informes, fuentes de prueba y resultados con nombres de versiones anteriores son históricos. Consulta 0.7.0 para resultados vigentes.

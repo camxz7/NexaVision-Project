@@ -1,0 +1,7 @@
+WINDOWS — interfaz 0.6.5 mediante lanzador existente
+1. Extrae el ZIP completo; no muevas el EXE fuera de 00_INSTALADORES/Windows.
+2. Instala Python 3.9 o posterior desde python.org y un navegador actual con WebGL2.
+3. Abre NexaVision-amd64.exe (x64), NexaVision-386.exe (x86 de 32 bits) o NexaVision-arm64.exe (ARM64), según tu equipo.
+4. Se abrirá el visor local. Pulsa Mi cámara y permite el acceso. Ctrl+C en la consola para cerrar el servidor.
+Alternativa: ejecutar Iniciar.cmd o 01_CODIGO_FUENTE/Desktop/Iniciar-Windows.cmd.
+Los EXE son lanzadores sin firma, no MSI ni instaladores autónomos. No se ejecutaron en Windows. No desactives protecciones de seguridad para abrirlos.

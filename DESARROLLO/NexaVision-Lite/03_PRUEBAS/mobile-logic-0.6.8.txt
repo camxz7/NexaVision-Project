@@ -1,0 +1,23 @@
+✔ crop: portrait center maps to image center (1.743057ms)
+✔ crop: horizontal image ignores top letterbox (0.222966ms)
+✔ crop: horizontal image maps center (0.125689ms)
+✔ crop: invalid view ignored (0.121473ms)
+✔ crop: tap is never selection (0.177337ms)
+✔ crop: tiny swipe ignored (0.122555ms)
+✔ crop: reversed valid selection (0.120562ms)
+✔ crop: letterbox endpoint ignored (0.137227ms)
+✔ cadence: cache hit does not invoke detector (0.345891ms)
+✔ cadence: new pose after interval (0.411ms)
+✔ cadence: face and pose independent (0.152419ms)
+✔ cadence: clear resets on source change (0.129245ms)
+✔ cadence: still image fresh result (0.131959ms)
+✔ cadence: clock rollback recomputes (0.100181ms)
+✔ mobile: balanced profile 640 without upscale (0.219431ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.23753

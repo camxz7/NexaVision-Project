@@ -1,0 +1,3 @@
+1. OK. Diez permisos tardíos. Diez pistas cerradas, cero sesiones reactivadas.
+2. OK. Tres modelos cargados localmente. Victoria y tijera reconocidas.
+Solicitudes externas o WebSocket observados: 0 Peticiones distintas de GET: 0 Errores: 0

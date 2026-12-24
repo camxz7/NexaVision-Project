@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=NexaVision Test
+Signer #1 certificate SHA-256 digest: 11e012a1de9decd2540ff8cd053a6dabb3ff3b305022b5bee95044fd803f5ce3
+Signer #1 certificate SHA-1 digest: 2058a1b493721d4cf367efac801f0be09b868ccb
+Signer #1 certificate MD5 digest: 4f64ce5552dc17ffadff55ff5ecdda47
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 6d7f3d8e19ca25d063b346956b65bf834af91ae1f75e0409584aec0099673285
+Signer #1 public key SHA-1 digest: b7590727759de8d7166bb415923666751d663df5
+Signer #1 public key MD5 digest: ab842fb48b852d8c6f48e1a8e3b0a7e6

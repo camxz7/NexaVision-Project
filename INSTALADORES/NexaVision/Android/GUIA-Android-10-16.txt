@@ -1,0 +1,5 @@
+NexaVision — Android 10 a 16 (minSdk 29, targetSdk 35, sin máximo).
+Extrae el ZIP principal. Abre NexaVision-Android-0.7.0-prueba.apk.
+APK: 20658742 bytes. Identidad local.nexavision.viewer, código 12, nombre 0.7.0. Firma v2 comprobada de forma independiente.
+Normal conserva la identidad y certificado de 0.6.9. Lite tiene identidad propia, etiqueta y tabla de recursos verificadas. Los dos APK se reempaquetaron sin compilar Java/DEX (se conserva DEX de 0.6.7); falta prueba física.
+Prueba Mi cámara en Fluido y luz Normal; espera 15 segundos y anota FPS de vídeo y manos. Compartir aplicación mantiene tope de origen antiguo ~8 FPS; fuente nativa mejorada pendiente de SDK.

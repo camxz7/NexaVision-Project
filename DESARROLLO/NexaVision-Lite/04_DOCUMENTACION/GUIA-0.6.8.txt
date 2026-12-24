@@ -1,0 +1,7 @@
+NEXAVISION 0.6.8
+Extrae el ZIP completo. Usa solamente la carpeta INSTALADORES de tu plataforma.
+ANDROID: abre el APK 0.6.8 extraido, prueba actualizacion de 0.6.7. Android 10+, mismo certificado y paquete. Firma v2 verificada independientemente; sin instalacion fisica, SDK/apksigner no disponibles. Se reutilizo DEX y recursos nativos 0.6.7; interfaz nueva en assets. Fuente Java incluye correccion adicional para insets y MIME, pendiente compilacion SDK.
+WINDOWS: EXE de instalacion x64/x86/ARM64, Python 3.9+ en PATH. Ejecuta Iniciar-NexaVision.cmd desde %LOCALAPPDATA%\NexaVision\0.6.8.
+LINUX: DEB 0.6.8 y RPM experimental sin firma. AppImage pendiente.
+MACOS: APP o ZIP de APP, Python 3.9+. Sin firma Developer ID ni notarizacion.
+VERIFICAR.py: regresiones locales con Python 3.9+ y Node. Camara y FPS reales: pruebas pendientes.

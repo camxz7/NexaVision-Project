@@ -1,0 +1,113 @@
+Integridad SHA256 correcta.
+✔ Dedos 1 · sin mano (1.373529ms)
+✔ Dedos 2 · orden y nombres (0.467885ms)
+✔ Dedos 3 · dos manos (0.232921ms)
+✔ Dedos 4 · índice recto (0.101062ms)
+✔ Dedos 5 · punta fuera (0.127292ms)
+✔ Dedos 6 · índice flexionado (0.105418ms)
+✔ Brazos 1 · sin postura (0.150016ms)
+✔ Brazos 2 · codo a 90 grados (0.102043ms)
+✔ Brazos 3 · extendido (0.107893ms)
+✔ Brazos 4 · muñeca oculta (0.14603ms)
+✔ Brazos 5 · un solo brazo (0.090115ms)
+✔ Brazos 6 · puntos superpuestos (0.111838ms)
+✔ Cuerpo 1 · sin datos (0.220032ms)
+✔ Cuerpo 2 · nariz (0.117898ms)
+✔ Cuerpo 3 · caderas visibles (0.087361ms)
+✔ Cuerpo 4 · rodilla derecha oculta (0.079159ms)
+✔ Cuerpo 5 · tobillo fuera (1.256764ms)
+✔ Cuerpo 6 · sin pies (0.144849ms)
+✔ Etiquetas 1 · límites y solapamiento (0.370057ms)
+✔ Etiquetas 2 · límites y solapamiento (0.099259ms)
+✔ Etiquetas 3 · límites y solapamiento (0.131138ms)
+✔ Etiquetas 4 · límites y solapamiento (0.144908ms)
+✔ Etiquetas 5 · límites y solapamiento (0.148113ms)
+✔ Etiquetas 6 · límites y solapamiento (0.07942ms)
+OK 200 trayectorias simuladas
+✔ pruebas/movimiento.mjs (129.218017ms)
+✔ Resolución 1: perfil ligero (2.214015ms)
+✔ Resolución 2: perfil equilibrado (0.160833ms)
+✔ Resolución 3: detalle vertical (0.114843ms)
+✔ Resolución 4: no amplía una fuente pequeña (0.14626ms)
+✔ Resolución 5: prioridad manos limita tamaño (0.164618ms)
+✔ Resolución 6: recorte conserva proporción (0.243867ms)
+✔ Dibujo 1: un trazo para todas las líneas (0.505081ms)
+✔ Dibujo 2: oculta puntos no visibles (0.209515ms)
+✔ Dibujo 3: no duplica articulaciones (0.238209ms)
+✔ Dibujo 4: rostro fino sin círculos (0.288886ms)
+✔ Dibujo 5: coordenadas conservadas (0.237388ms)
+✔ Dibujo 6: sin detecciones no dibuja puntos (0.111447ms)
+✔ Métricas 1: latencia inicial (0.198098ms)
+✔ Métricas 2: limita publicaciones (0.089084ms)
+✔ Métricas 3: estima FPS y trabajo promedio (0.194103ms)
+✔ Métricas 4: reset elimina datos previos (0.125729ms)
+✔ Métricas 5: descarta tiempos inválidos (0.073982ms)
+✔ rostro ausente (1.484867ms)
+✔ rostro abierto (0.323037ms)
+✔ rostro cerrado (0.330759ms)
+✔ rostro boca (0.195354ms)
+✔ rostro nariz fuera (0.200792ms)
+✔ rostro ancho cero (0.21242ms)
+✔ palma ausente (0.54386ms)
+✔ palma visible (0.243237ms)
+✔ palma dos (0.219801ms)
+✔ palma oculta (3.479772ms)
+✔ palma centro (0.305ms)
+✔ luz negro (0.346312ms)
+✔ luz oscuro (0.182956ms)
+✔ luz normal (0.074973ms)
+✔ luz IR (0.108253ms)
+✔ luz claro (0.103516ms)
+✔ luz blanco (0.120402ms)
+ℹ tests 59
+ℹ suites 0
+ℹ pass 59
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 168.676418
+OK: 1000 transiciones sintéticas, cambios de detector, oclusión y baja confianza
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.000s
+
+OK
+test_contrato_js (__main__.UI.test_contrato_js) ... ok
+test_copias (__main__.UI.test_copias) ... ok
+test_escalas (__main__.UI.test_escalas) ... ok
+test_estado_inicial (__main__.UI.test_estado_inicial) ... ok
+test_fuentes (__main__.UI.test_fuentes) ... ok
+test_http (__main__.UI.test_http) ... ok
+test_ids_unicos (__main__.UI.test_ids_unicos) ... ok
+test_modulos (__main__.UI.test_modulos) ... ok
+test_navegacion (__main__.UI.test_navegacion) ... ok
+test_resultados (__main__.UI.test_resultados) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.186s
+
+OK
+test_android_10_to_16 (__main__.AndroidConfig.test_android_10_to_16) ... ok
+test_build_minimum_matches (__main__.AndroidConfig.test_build_minimum_matches) ... ok
+test_minimum (__main__.AndroidConfig.test_minimum) ... ok
+test_no_maximum (__main__.AndroidConfig.test_no_maximum) ... ok
+test_old_versions (__main__.AndroidConfig.test_old_versions) ... ok
+test_signing_key_persistent (__main__.AndroidConfig.test_signing_key_persistent) ... ok
+test_target (__main__.AndroidConfig.test_target) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.000s
+
+OK
+Windows x64 PE/ZIP, extract, assets: 19
+Windows x64 5 HTTP resources OK; no overwrite.
+Windows x86 PE/ZIP, extract, assets: 19
+Windows x86 5 HTTP resources OK; no overwrite.
+Windows ARM64 PE/ZIP, extract, assets: 19
+Windows ARM64 5 HTTP resources OK; no overwrite.
+macOS independent APP ZIP, plist, icon, launcher, assets: 19
+macOS 5 HTTP resources OK.
+Android APK CRC, 19 assets, DEX checksum, two classes OK.
+Native Windows/macOS/Android execution not tested.
+PRUEBAS AUTOMÁTICAS COMPLETADAS. La cámara requiere pruebas manuales.

@@ -1,0 +1,14 @@
+test_android_mime_source (__main__.MobileLayout.test_android_mime_source) ... ok
+test_apk_stored_alignment (__main__.MobileLayout.test_apk_stored_alignment) ... ok
+test_apk_version (__main__.MobileLayout.test_apk_version) ... ok
+test_explicit_crop (__main__.MobileLayout.test_explicit_crop) ... ok
+test_logo_inline (__main__.MobileLayout.test_logo_inline) ... ok
+test_reset (__main__.MobileLayout.test_reset) ... ok
+test_safe_area (__main__.MobileLayout.test_safe_area) ... ok
+test_scroll_without_crop (__main__.MobileLayout.test_scroll_without_crop) ... ok
+test_stage_independent (__main__.MobileLayout.test_stage_independent) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

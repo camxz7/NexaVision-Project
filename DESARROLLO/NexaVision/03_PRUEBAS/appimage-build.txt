@@ -1,0 +1,28 @@
+Parallel mksquashfs: Using 2 processors
+Creating 4.0 filesystem on /workspace/scratch/31f22cb48f88/work/NexaVision-0.6/00_INSTALADORES/Linux/NexaVision-0.6.3-x86_64.AppImage, block size 131072.
+
+Exportable Squashfs 4.0 filesystem, gzip compressed, data block size 131072
+	compressed data, compressed metadata, compressed fragments,
+	compressed xattrs, compressed ids
+	duplicates are removed
+Filesystem size 20213.84 Kbytes (19.74 Mbytes)
+	55.11% of uncompressed filesystem size (36676.14 Kbytes)
+Inode table size 1419 bytes (1.39 Kbytes)
+	51.79% of uncompressed inode table size (2740 bytes)
+Directory table size 617 bytes (0.60 Kbytes)
+	55.39% of uncompressed directory table size (1114 bytes)
+Number of duplicate files found 3
+Number of inodes 49
+Number of files 35
+Number of fragments 1
+Number of symbolic links 1
+Number of device nodes 0
+Number of fifo nodes 0
+Number of socket nodes 0
+Number of directories 13
+Number of hard-links 0
+Number of ids (unique uids + gids) 1
+Number of uids 1
+	root (0)
+Number of gids 1
+	root (0)

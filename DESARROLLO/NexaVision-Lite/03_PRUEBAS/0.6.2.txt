@@ -1,0 +1,22 @@
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+TAP version 13
+# OK: 1000 transiciones sintéticas, cambios de detector, oclusión y baja confianza
+# Subtest: test_rules.mjs
+ok 1 - test_rules.mjs
+  ---
+  duration_ms: 73.131634
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 84.094237

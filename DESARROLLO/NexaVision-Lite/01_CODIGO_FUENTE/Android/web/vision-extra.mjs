@@ -1,0 +1,6 @@
+import {visible} from './rules.mjs';
+const d=(a,b,w,h)=>Math.hypot((a[0]-b[0])*w,(a[1]-b[1])*h);
+export function ratio(p,a,b,c,e,w,h){if(![a,b,c,e].every(i=>visible(p[i])))return null;const den=d(p[c],p[e],w,h);return den<3?null:d(p[a],p[b],w,h)/den;}
+export function facial(p,w,h){return [['Ojo izquierdo',386,374,362,263,.15],['Ojo derecho',159,145,33,133,.15],['Boca',13,14,61,291,.17]].map(([name,a,b,c,e,t])=>{const r=ratio(p,a,b,c,e,w,h);return {name,label:r===null?'sin datos':r>t?'abierto/a':'cerrado/a o parcial',p:r===null?null:p[a]}}).concat([{name:'Nariz',label:visible(p[1])?'visible':'sin datos',p:visible(p[1])?p[1]:null}]);}
+export function palms(hands){return hands.map(({p},i)=>({name:'Mano '+(i+1),label:[0,5,9,13,17].every(k=>visible(p[k]))?'palma y muñeca visibles':'sin datos',p:visible(p[9])?p[9]:null}));}
+export function enhance(data,mode){if(mode==='normal'||mode==='ir')return;let sum=0;for(let i=0;i<data.length;i+=4)sum+=.2126*data[i]+.7152*data[i+1]+.0722*data[i+2];const mean=sum/(data.length/4||1);const gamma=mean<65?.55:mean<120?.8:1;const lut=Array.from({length:256},(_,i)=>Math.round(255*(i/255)**gamma));for(let i=0;i<data.length;i+=4){for(let j=0;j<3;j++)data[i+j]=lut[data[i+j]];}}

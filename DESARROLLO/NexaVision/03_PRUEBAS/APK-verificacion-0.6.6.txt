@@ -1,0 +1,7 @@
+OK CRC, DEX and binary manifest; entries: 25
+Native libraries: 0
+SHA256: 7ab0afc866efd9a6bb002b41dc1a0da8c11a7e41273abe5010a7e1ce182da921
+OK signature and signed APK data digest: 0x7109871a certificate: 4703e37310012d55d918abeab4ae4c0835bbf2642a1b84b7625c821b7ea28809
+v3 signer SDK interval: 24 2147483647
+OK signature and signed APK data digest: 0xf05368c0 certificate: 4703e37310012d55d918abeab4ae4c0835bbf2642a1b84b7625c821b7ea28809
+No device installation tested.

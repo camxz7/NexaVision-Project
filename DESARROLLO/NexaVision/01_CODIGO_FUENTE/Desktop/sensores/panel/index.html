@@ -1,0 +1,11 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="session" content="__SESSION__">
+<title>Puente · Sensores</title><link rel="stylesheet" href="style.css">
+<main><header>PUENTE  /  0.2 <strong id="modo">EN PAUSA</strong></header>
+<h1>Monitor de señal</h1><p>Consulta tu enlace Wi-Fi o prueba una secuencia simulada. La intensidad por sí sola no identifica personas ni gestos.</p>
+<nav><button id="real">Medir mi conexión</button><button id="demo">Simular</button><button id="stop" disabled>Detener</button></nav>
+<section><small>WI-FI · CONEXIÓN ACTUAL</small><h2 id="valor">—</h2><div id="estado" role="status">Selecciona una opción</div>
+<canvas width="900" height="170" id="grafico" aria-label="Historial de las últimas 60 lecturas"></canvas>
+<p id="rango">Sin muestras</p></section>
+<div class="grid"><article><small>WI-FI CSI · ESP32</small><h3 id="csi">—</h3></article><article><small>BLUETOOTH · MUÑECA</small><h3 id="ble">—</h3></article></div>
+<p>Sin cámara ni micrófono. Las lecturas se mantienen en memoria. Detener limpia el panel. Para cerrar también los sensores opcionales, pulsa Ctrl+C en la terminal.</p>
+</main><script src="app.js"></script></html>

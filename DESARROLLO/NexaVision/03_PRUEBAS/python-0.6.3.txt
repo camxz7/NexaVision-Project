@@ -1,0 +1,38 @@
+test_falta_lista_de_gestos (test_manos.TestManos.test_falta_lista_de_gestos) ... ok
+test_gesto_reconocido (test_manos.TestManos.test_gesto_reconocido) ... ok
+test_gestos_extra_se_ignoran (test_manos.TestManos.test_gestos_extra_se_ignoran) ... ok
+test_segunda_mano_sin_clasificacion (test_manos.TestManos.test_segunda_mano_sin_clasificacion) ... ok
+test_sin_gesto_conserva_mano (test_manos.TestManos.test_sin_gesto_conserva_mano) ... ok
+test_sin_manos (test_manos.TestManos.test_sin_manos) ... ok
+test_gesture (test_calidad.Quality.test_gesture) ... ok
+test_hand (test_calidad.Quality.test_hand) ... ok
+test_points (test_calidad.Quality.test_points) ... ok
+test_ble_gap (pruebas.test_sensores.Enlace.test_ble_gap) ... ok
+test_demo_gap (pruebas.test_sensores.Enlace.test_demo_gap) ... ok
+test_disconnect (pruebas.test_sensores.Enlace.test_disconnect) ... ok
+test_ethernet (pruebas.test_sensores.Enlace.test_ethernet) ... ok
+test_invalid (pruebas.test_sensores.Enlace.test_invalid) ... ok
+test_linux (pruebas.test_sensores.Enlace.test_linux) ... ok
+test_linux_disconnected (pruebas.test_sensores.Enlace.test_linux_disconnected) ... ok
+test_mac (pruebas.test_sensores.Enlace.test_mac) ... ok
+test_missing (pruebas.test_sensores.Enlace.test_missing) ... ok
+test_no_ids (pruebas.test_sensores.Enlace.test_no_ids) ... ok
+test_permission_denied (pruebas.test_sensores.Enlace.test_permission_denied) ... ok
+test_refresh (pruebas.test_sensores.Enlace.test_refresh) ... ok
+test_timeout (pruebas.test_sensores.Enlace.test_timeout) ... ok
+test_two_adapters (pruebas.test_sensores.Enlace.test_two_adapters) ... ok
+test_windows_en (pruebas.test_sensores.Enlace.test_windows_en) ... ok
+test_windows_encoding (pruebas.test_sensores.Enlace.test_windows_encoding) ... ok
+test_windows_es (pruebas.test_sensores.Enlace.test_windows_es) ... ok
+test_api (pruebas.test_sensores.Web.test_api) ... ok
+test_cross_origin (pruebas.test_sensores.Web.test_cross_origin) ... ok
+test_demo_bounds (pruebas.test_sensores.Web.test_demo_bounds) ... ok
+test_host (pruebas.test_sensores.Web.test_host) ... ok
+test_mode (pruebas.test_sensores.Web.test_mode) ... ok
+test_read_only (pruebas.test_sensores.Web.test_read_only) ... ok
+test_token (pruebas.test_sensores.Web.test_token) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.516s
+
+OK

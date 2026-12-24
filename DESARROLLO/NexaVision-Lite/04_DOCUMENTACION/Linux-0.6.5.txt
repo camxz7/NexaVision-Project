@@ -1,0 +1,8 @@
+LINUX — interfaz 0.6.5
+Debian/Ubuntu: abre Terminal en esta carpeta y ejecuta:
+  sudo apt install ./NexaVision_0.6.5_all.deb
+  nexavision
+Fedora/RHEL: RPM experimental sin firma; requiere verificación con rpm/dnf antes de instalar. El DEB y el contenido del RPM coinciden; no se efectuó instalación nativa. No desactives la validación de firmas.
+Alternativa sin instalación: en 01_CODIGO_FUENTE/Desktop ejecuta python3 puente.py (Python 3.9+).
+AppImage 0.6.3 y DEB/RPM de versiones anteriores: conservados por compatibilidad, no contienen el diseño 0.6.5.
+Navegador con WebGL2. Ctrl+C para cerrar el servidor.
