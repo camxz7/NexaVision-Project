@@ -79,7 +79,7 @@ test('background pause, resume and Worker recovery',{timeout:60000},async()=>{
   pauseAcks.length=0;window.onNativePause(7);
   assert.deepEqual(pauseAcks,[{seq:7,live:0}]);
   assert.equal(screenEvents.at(-1),false);
-  window.onNativeResume();await until(()=>live()===1);
+  window.onNativeResume();await until(()=>live()===1&&screenEvents.at(-1)===true);
   assert.equal(screenEvents.at(-1),true);
 
   // NV-03: separated latency metrics appear in telemetry without mixing labels.
